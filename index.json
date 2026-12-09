@@ -2,6 +2,20 @@
   "format": 1,
   "modules": [
     {
+      "id": "4kvm",
+      "name": "4K影视",
+      "version": "1.0.0",
+      "description": "4K影视：4K 电影、电视剧、动漫、综艺，分类、搜索、详情与播放（由 WeBox 模块移植，WASM 播放签名已用纯 JS 重写）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/4kvm",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "a1388982a7cca58782bfb59e1c6b621a57155520753272109befab6d4b8abb3b",
+        "main.js": "fd1353373482fb2b3378ec00f4d9c145db2f07c8574aca08ed3a226ec88c73f7"
+      }
+    },
+    {
       "id": "beabox",
       "name": "笔盒",
       "version": "1.0.1",
