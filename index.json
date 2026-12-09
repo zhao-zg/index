@@ -226,6 +226,48 @@
       }
     },
     {
+      "id": "jinying",
+      "name": "金鹰资源",
+      "version": "1.0.0",
+      "description": "金鹰资源：MacCMS 采集接口，12 万条片库，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/jinying",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "1f3361e387b35b17a7aa8df80a7e5a6b0328290615d79e05e95a309a83e9cca8",
+        "main.js": "eeb9aee69db1f87eae9f264f3018522d1521a61a9d988e5bc0cfcf7d680c6bdb"
+      }
+    },
+    {
+      "id": "mdzy",
+      "name": "魔都资源",
+      "version": "1.0.0",
+      "description": "魔都资源：MacCMS 采集接口，独立 modum3u8 线路，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/mdzy",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "1fda36855e350a14b4109ed8a890a1a02dd2d51eb46de32b13ec7dae0cfadf26",
+        "main.js": "fd969e0cba3688075937d32e466b9246ca8f80e39e64c4e66b0682a94091d250"
+      }
+    },
+    {
+      "id": "mg",
+      "name": "MG资源",
+      "version": "1.0.0",
+      "description": "MG资源：MacCMS 采集接口，m3u8 线路，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/mg",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "e9f699609838a4cc183a7ddcf730ff0ffb3fd9e8e04cde3945a388b85f61f2d7",
+        "main.js": "29a0f58c6abc5d1b67ed48fed69ec7451dfdb584d91bf757a5eee185b4aff008"
+      }
+    },
+    {
       "id": "missav",
       "name": "MissAV",
       "version": "1.0.2",
@@ -268,6 +310,20 @@
       }
     },
     {
+      "id": "uku",
+      "name": "U酷资源",
+      "version": "1.0.0",
+      "description": "U酷资源：MacCMS 采集接口，ukyun + ukm3u8 双线路，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/uku",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "46b9285016a2eb04656ae205939035fd9cc270de8c2e0417d65b7fe0f6565081",
+        "main.js": "596f861be11951bd8974f7f6ff079e515dbc2b9a9b98a637dbb5893e66b61407"
+      }
+    },
+    {
       "id": "yeguo",
       "name": "野果",
       "version": "1.0.2",
@@ -279,6 +335,20 @@
       "sha256": {
         "manifest.json": "8d7c1e5d2e92dcc70f37310416b1320ce595f3dba1830eef570bf665e2c934e6",
         "main.js": "12f676e06f4ba4911a76e8780c62692d7259124bb6a03c6fa7ddfdcbae4c6a93"
+      }
+    },
+    {
+      "id": "zy360",
+      "name": "360资源",
+      "version": "1.0.0",
+      "description": "360资源：MacCMS 采集接口，360zy 线路，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/zy360",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "1986a11492420388c8175c6d740fb9a48304679540f5c176b6bd20c32cf4c9b5",
+        "main.js": "d6efb13cbb319eb2d949734503d8736fba5963ea8f0d31c9786d4dab5829c749"
       }
     }
   ]
