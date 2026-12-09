@@ -338,6 +338,20 @@
       }
     },
     {
+      "id": "zhibo",
+      "name": "直播频道",
+      "version": "1.0.0",
+      "description": "直播频道：央卫视、地方台、港澳台、影视，构建期全量探活，只上当前能播的台。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/zhibo",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "61a6eb99724f0479c900818c9d57da6aa0ed824b4ce54c9b6ecbdb09940094d0",
+        "main.js": "30c3b3c900646baf54cc43d9fafcf382ffd875cab9504c9d80f5b0d9d2e2f0ae"
+      }
+    },
+    {
       "id": "zy360",
       "name": "360资源",
       "version": "1.0.1",
