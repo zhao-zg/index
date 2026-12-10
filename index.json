@@ -340,15 +340,15 @@
     {
       "id": "zhibo",
       "name": "直播频道",
-      "version": "1.1.0",
-      "description": "直播频道：央卫视、地方台、港澳台、影视。每条频道带多条线路，播放失败自动切换；构建期探活排序。",
+      "version": "1.1.1",
+      "description": "直播频道：央卫视 CCTV 全 18 路、地方台、港澳台、影视。每条频道带多条线路自动切换，播放失败自动换线。",
       "api": 1,
       "adult": false,
       "repo": "zhao-zg/zhibo",
-      "tag": "v1.1.0",
+      "tag": "v1.1.1",
       "sha256": {
-        "manifest.json": "3732f38dcfe54af5ed446051536d8a7cf5b102c6052b2204a182713fb7194144",
-        "main.js": "bc65697438a7ff9d4f9e26a132d49fa4b8cc3900624b22f23ee18623ce76541f"
+        "manifest.json": "3b4da0e7cd8fc3a24550796a62b4008f781cfed11ca9965897abd66c22ca5318",
+        "main.js": "f24d71c9b6e8610be728b84a6826a5322b1d97b32be00d49c943413d35a96eb1"
       }
     },
     {
