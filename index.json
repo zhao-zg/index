@@ -340,15 +340,15 @@
     {
       "id": "zhibo",
       "name": "直播频道",
-      "version": "1.0.1",
-      "description": "直播频道：央卫视、地方台、港澳台、影视，构建期全量探活，只上当前能播的台。",
+      "version": "1.1.0",
+      "description": "直播频道：央卫视、地方台、港澳台、影视。每条频道带多条线路，播放失败自动切换；构建期探活排序。",
       "api": 1,
       "adult": false,
       "repo": "zhao-zg/zhibo",
-      "tag": "v1.0.1",
+      "tag": "v1.1.0",
       "sha256": {
-        "manifest.json": "b7167b4ac253e33bdbbb65dd1778782d2acd408b5b7fdd9111df96ba08f6f4d7",
-        "main.js": "b9b09a5dcfc309b2d70bd54731efa0865f3f5a5c2c62f288635da0382ae83427"
+        "manifest.json": "3732f38dcfe54af5ed446051536d8a7cf5b102c6052b2204a182713fb7194144",
+        "main.js": "bc65697438a7ff9d4f9e26a132d49fa4b8cc3900624b22f23ee18623ce76541f"
       }
     },
     {
