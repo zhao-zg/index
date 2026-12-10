@@ -333,8 +333,8 @@
       "repo": "zhao-zg/zhibo",
       "tag": "v1.1.2",
       "sha256": {
-        "manifest.json": "49f2990b92e2d164403a29b25fece1175b8d1eec63f22ed17103b84c9e5f28b1",
-        "main.js": "c05185eafa079654bd5d59e6c0100f962b2e78356f41df8d285c1683fa189a32"
+        "manifest.json": "a2481692225fa65f9383b060c11cc1b7ac334107b8af4db8d7a99114e48fef45",
+        "main.js": "ed3ce268b5b6297245a3f41f39dc44ad780b9d2cd20f0ad8828e9aa913c82fb6"
       }
     },
     {
