@@ -268,20 +268,6 @@
       }
     },
     {
-      "id": "missav",
-      "name": "MissAV",
-      "version": "1.0.2",
-      "description": "分类视频 · 在线搜索",
-      "api": 1,
-      "adult": true,
-      "repo": "guoapp-modules/missav",
-      "tag": "v1.0.2",
-      "sha256": {
-        "manifest.json": "dfde85817039ea20d390a55ad4905234e4953c4effba6034b4ab7f6dbb582457",
-        "main.js": "ab1932a66b1c931f5847d37338e59b68352b458d6990aa22c30a3192780f6e0d"
-      }
-    },
-    {
       "id": "sorani",
       "name": "青空",
       "version": "1.0.2",
