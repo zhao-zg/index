@@ -57,3 +57,11 @@ jobs:
             git commit -m "chore: 更新第三方模块" -m "$(cat "$RUNNER_TEMP/vendor.md")" index.json
             git push
           fi
+      - name: 清理 CDN 缓存
+        if: always()
+        run: |
+          if curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/zhao-zg/index@main/index.json" > /dev/null; then
+            echo "已清理 jsDelivr 的 index.json 缓存"
+          else
+            echo "::warning::清理 jsDelivr 缓存失败，cdn.jsdelivr.net 可能继续返回旧索引"
+          fi
