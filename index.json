@@ -2,90 +2,6 @@
   "format": 1,
   "modules": [
     {
-      "id": "ai2048",
-      "name": "2048AI",
-      "version": "1.0.1",
-      "description": "2048AI短剧。v1.0.7 播放：与官网一致走 decode 取新鲜签名分片；补全 jpe/jpb/jpc/jpf/spg 路径；去掉硬编码 720；播放时再解析地址。封面：cover 回退保留。",
-      "api": 1,
-      "adult": true,
-      "repo": "mnyyds/ai2048",
-      "tag": "v1.0.1",
-      "sha256": {
-        "manifest.json": "53c7f312e733d52d3936827240cfdde7d921228d49cf7447215ebedd58f5873d",
-        "main.js": "41190d15bcb82023ef560d7bfeb64aa60ecb0c813546b79aee38e9318b9a815c"
-      }
-    },
-    {
-      "id": "hentaigasm",
-      "name": "H站精选",
-      "version": "1.0.8",
-      "description": "Hentaigasm 里番合集 · 新番 / 无码 / 分类 · 中文界面 · 标题轻微清理 · 强制新到旧",
-      "api": 1,
-      "adult": true,
-      "repo": "zhao-zg/chaoliuav",
-      "tag": "v1.0.8",
-      "sha256": {
-        "manifest.json": "1bd2bbc45c47763ad419ddc16a17b9d92fd3fb31e76f0a2128d673efc9d19d20",
-        "main.js": "5091e9340f5a70d83e8d16d2fcc98047a3e18847f0b8cd02be6d0b6c0232a793"
-      }
-    },
-    {
-      "id": "huadu",
-      "name": "花都影视",
-      "version": "1.0.4",
-      "description": "花都影视 · 分类视频 · 在线搜索",
-      "api": 1,
-      "adult": true,
-      "repo": "mnyyds/huadu",
-      "tag": "v1.0.4",
-      "sha256": {
-        "manifest.json": "55977ba3e2234a98ad4f9879f2ce757b1739983824a524d2f517ba860a45d5ab",
-        "main.js": "df46c4587ee2e67d96a359d24db1c2533ae2700e95e154a6b03709eacdbc21c4"
-      }
-    },
-    {
-      "id": "lvguo-duanju",
-      "name": "绿果短剧",
-      "version": "1.0.1",
-      "description": "绿果短剧站源：推荐、最新、最热、新上架、魔创、魔改、午夜、漫剧，支持搜索、详情、分集与播放。",
-      "api": 1,
-      "adult": true,
-      "repo": "mnyyds/lvguo-duanju",
-      "tag": "v1.0.1",
-      "sha256": {
-        "manifest.json": "9b0230e289d753cacc41ba532364c60cb19681f13bf3e560460662df0caf6684",
-        "main.js": "4391a18081601e3ee1675a1169d6dadd9b1f20d6520bfe0e4e2e68f4099eda13"
-      }
-    },
-    {
-      "id": "mh18",
-      "name": "禁漫天堂",
-      "version": "1.0.2",
-      "description": "禁漫天堂 18mh.net 视频。v1.0.2 封面：.bnc 密文按 jpg/png/webp/jpeg 顺序回退探测明文图。",
-      "api": 1,
-      "adult": true,
-      "repo": "zhao-zg/mh18",
-      "tag": "v1.0.2",
-      "sha256": {
-        "manifest.json": "c1a424779a26ab214e8bf4815fc05ca71ce8ec78d9353a6af96272147d917fc7",
-        "main.js": "902c77f6c6ef76e28769bb79c9f234998d128812a10eca10886860c6c5307e16"
-      }
-    },
-    {
-      "id": "missav",
-      "name": "MissAV",
-      "version": "1.0.7",
-      "description": "分类视频 · 在线搜索 · 播放镜像优化",
-      "api": 1,
-      "adult": true,
-      "repo": "mnyyds/missav",
-      "tag": "v1.0.7",
-      "sha256": {
-        "manifest.json": "bceb8ef23807f9935805f4eb75a7179b6a6e0c7421a0e44562d07e88a93428f3",
-        "main.js": "3cba8204b85f0ecff86563211beafa09ccd9d6024a4547aef8155a8d771466f4"
-      }
-    },
-    {
       "id": "4kvm",
       "name": "4K影视",
       "version": "1.0.0",
@@ -97,6 +13,20 @@
       "sha256": {
         "manifest.json": "a1388982a7cca58782bfb59e1c6b621a57155520753272109befab6d4b8abb3b",
         "main.js": "fd1353373482fb2b3378ec00f4d9c145db2f07c8574aca08ed3a226ec88c73f7"
+      }
+    },
+    {
+      "id": "ai2048",
+      "name": "2048AI",
+      "version": "1.0.1",
+      "description": "2048AI短剧。v1.0.7 播放：与官网一致走 decode 取新鲜签名分片；补全 jpe/jpb/jpc/jpf/spg 路径；去掉硬编码 720；播放时再解析地址。封面：cover 回退保留。",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/ai2048",
+      "tag": "v1.0.1",
+      "sha256": {
+        "manifest.json": "53c7f312e733d52d3936827240cfdde7d921228d49cf7447215ebedd58f5873d",
+        "main.js": "41190d15bcb82023ef560d7bfeb64aa60ecb0c813546b79aee38e9318b9a815c"
       }
     },
     {
@@ -212,6 +142,34 @@
       }
     },
     {
+      "id": "hentaigasm",
+      "name": "H站精选",
+      "version": "1.0.8",
+      "description": "Hentaigasm 里番合集 · 新番 / 无码 / 分类 · 中文界面 · 标题轻微清理 · 强制新到旧",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/chaoliuav",
+      "tag": "v1.0.8",
+      "sha256": {
+        "manifest.json": "1bd2bbc45c47763ad419ddc16a17b9d92fd3fb31e76f0a2128d673efc9d19d20",
+        "main.js": "5091e9340f5a70d83e8d16d2fcc98047a3e18847f0b8cd02be6d0b6c0232a793"
+      }
+    },
+    {
+      "id": "huadu",
+      "name": "花都影视",
+      "version": "1.0.4",
+      "description": "花都影视 · 分类视频 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/huadu",
+      "tag": "v1.0.4",
+      "sha256": {
+        "manifest.json": "55977ba3e2234a98ad4f9879f2ce757b1739983824a524d2f517ba860a45d5ab",
+        "main.js": "df46c4587ee2e67d96a359d24db1c2533ae2700e95e154a6b03709eacdbc21c4"
+      }
+    },
+    {
       "id": "huangdou",
       "name": "黄豆",
       "version": "1.0.0",
@@ -324,6 +282,20 @@
       }
     },
     {
+      "id": "lvguo-duanju",
+      "name": "绿果短剧",
+      "version": "1.0.1",
+      "description": "绿果短剧站源：推荐、最新、最热、新上架、魔创、魔改、午夜、漫剧，支持搜索、详情、分集与播放。",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/lvguo-duanju",
+      "tag": "v1.0.1",
+      "sha256": {
+        "manifest.json": "9b0230e289d753cacc41ba532364c60cb19681f13bf3e560460662df0caf6684",
+        "main.js": "4391a18081601e3ee1675a1169d6dadd9b1f20d6520bfe0e4e2e68f4099eda13"
+      }
+    },
+    {
       "id": "mdzy",
       "name": "魔都资源",
       "version": "1.0.2",
@@ -349,6 +321,34 @@
       "sha256": {
         "manifest.json": "90386771d816a136645b17501243615d77df1fe8e6d53afd07fdf26aafb5598c",
         "main.js": "86c0d5b8b5f03db04b346e4f820f8e05bc6013091032d967b5bf5f548bb7a5b9"
+      }
+    },
+    {
+      "id": "mh18",
+      "name": "禁漫天堂",
+      "version": "1.0.2",
+      "description": "禁漫天堂 18mh.net 视频。v1.0.2 封面：.bnc 密文按 jpg/png/webp/jpeg 顺序回退探测明文图。",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/mh18",
+      "tag": "v1.0.2",
+      "sha256": {
+        "manifest.json": "c1a424779a26ab214e8bf4815fc05ca71ce8ec78d9353a6af96272147d917fc7",
+        "main.js": "902c77f6c6ef76e28769bb79c9f234998d128812a10eca10886860c6c5307e16"
+      }
+    },
+    {
+      "id": "missav",
+      "name": "MissAV",
+      "version": "1.0.7",
+      "description": "分类视频 · 在线搜索 · 播放镜像优化",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/missav",
+      "tag": "v1.0.7",
+      "sha256": {
+        "manifest.json": "bceb8ef23807f9935805f4eb75a7179b6a6e0c7421a0e44562d07e88a93428f3",
+        "main.js": "3cba8204b85f0ecff86563211beafa09ccd9d6024a4547aef8155a8d771466f4"
       }
     },
     {
