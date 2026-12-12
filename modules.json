@@ -7,8 +7,6 @@
     "zhao-zg/uku",
     "zhao-zg/zy360",
     "zhao-zg/mg",
-    "zhao-zg/chaoliuav",
-    "zhao-zg/mh18",
     "guoapp-modules/beabox",
     "guoapp-modules/chaoliu",
     "guoapp-modules/dsd",
@@ -32,6 +30,8 @@
     "mnyyds/huadu",
     "mnyyds/lvguo-duanju",
     "mnyyds/missav",
-    "mnyyds/zh-asmr-merged"
+    "mnyyds/zh-asmr-merged",
+    "mnyyds/mh18",
+    "mnyyds/chaoliuav"
   ]
 }
