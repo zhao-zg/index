@@ -408,6 +408,20 @@
       }
     },
     {
+      "id": "zh-asmr-merged",
+      "name": "中文ASMR",
+      "version": "1.0.2",
+      "description": "ASMRmoon；步非烟asmrgay；",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/zh-asmr-merged",
+      "tag": "v1.0.2",
+      "sha256": {
+        "manifest.json": "8fe5e6f35fa9b87405aebf763c2570b344d0a5472d9c2fc7d1b0425115664961",
+        "main.js": "8e043c8af5ce2aa5063f88b0d37bab2ec0bf34eb1d865632ee14b74b91424b5a"
+      }
+    },
+    {
       "id": "zhibo",
       "name": "直播频道",
       "version": "2.0.0",
