@@ -410,15 +410,15 @@
     {
       "id": "zhibo",
       "name": "直播频道",
-      "version": "1.1.3",
-      "description": "直播频道：央卫视 CCTV 全 18 路、地方台、港澳台、影视。每条频道带多条实测线路自动切换，播放失败自动换线。",
-      "api": 1,
+      "version": "2.0.0",
+      "description": "直播频道：央卫视 CCTV 全 18 路、地方台、港澳台、影视。需要 App 2.0.7+129 及以上（api 3 直播页与节目单）；每条频道带多条实测线路自动切换。",
+      "api": 3,
       "adult": false,
       "repo": "zhao-zg/zhibo",
-      "tag": "v1.1.3",
+      "tag": "v2.0.0",
       "sha256": {
-        "manifest.json": "7b7370e370b2d897cf62739d74d15f1496a63c1fa2441a90441cbfda969c52c0",
-        "main.js": "b9588950c0d31d8eb816e541ff18eac4f4e579c12502bf815d8a744738698884"
+        "manifest.json": "ec003257ea01d3515ed99180e5e7774943016e95b5464c73c203b6ab79f1707d",
+        "main.js": "849e525f3d2adaabf31b3eb8e30786889855c4ec7a92830e7d0c18b8069301de"
       }
     },
     {

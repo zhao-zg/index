@@ -39,7 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/update_index.py --checker .module-ci/scripts --trusted zhao-zg --scope trusted --summary "$RUNNER_TEMP/own.md"
+          python3 scripts/update_index.py --checker scripts --trusted zhao-zg --scope trusted --summary "$RUNNER_TEMP/own.md"
           if ! git diff --quiet index.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
