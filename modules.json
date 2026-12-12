@@ -7,6 +7,8 @@
     "zhao-zg/uku",
     "zhao-zg/zy360",
     "zhao-zg/mg",
+    "zhao-zg/chaoliuav",
+    "zhao-zg/mh18",
     "guoapp-modules/beabox",
     "guoapp-modules/chaoliu",
     "guoapp-modules/dsd",
@@ -25,6 +27,10 @@
     "guoapp-modules/missav",
     "guoapp-modules/sorani",
     "guoapp-modules/taiquan",
-    "guoapp-modules/yeguo"
+    "guoapp-modules/yeguo",
+    "mnyyds/ai2048",
+    "mnyyds/huadu",
+    "mnyyds/lvguo-duanju",
+    "mnyyds/missav"
   ]
 }
