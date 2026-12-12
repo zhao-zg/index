@@ -30,6 +30,34 @@
       }
     },
     {
+      "id": "aigo",
+      "name": "爱果短剧",
+      "version": "1.0.0",
+      "description": "黄果短剧 · 爱果原创 · 魔改短剧",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/aigo",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "30eeb0f3bca3bf0f81b1b1028393cd6571abf7ecb358a7ef8bf00481ea246098",
+        "main.js": "78cc3ef9d20aa183c2377aae679f04d80453c1f1ef79f350427882c853a11c4f"
+      }
+    },
+    {
+      "id": "airugutv",
+      "name": "入骨短剧",
+      "version": "1.0.0",
+      "description": "成人短剧 · 分类浏览 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/airugutv",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "29547ee6eb7784246fe8c4b3bf241f344d6abe7c8464691f74ebddb7529c00e9",
+        "main.js": "ab7ad3f08944922f4df1dd7753c40ec442bd2955703d309ec8051fa9196ac5a4"
+      }
+    },
+    {
       "id": "beabox",
       "name": "笔盒",
       "version": "1.0.1",
@@ -55,6 +83,20 @@
       "sha256": {
         "manifest.json": "c515430b6c0dd8adb80b275d86f78b4cf8f3b0a98d5fad3b887726e95bd810b1",
         "main.js": "5170db1d7c33875dd9db0239645111b6c17ed8e3b69ac1b4a150dea1e7e75d79"
+      }
+    },
+    {
+      "id": "chengguo",
+      "name": "橙果短剧",
+      "version": "1.0.2",
+      "description": "橙果短剧：Nuxt 直出 + AES-128 HLS，真人/AI短剧/AI漫剧/AI魔改/原创，分类/分页/加密搜索接口/选集播放",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/chengguo",
+      "tag": "v1.0.2",
+      "sha256": {
+        "manifest.json": "fbf85df78e92fb96bac27586b3ae6e4d1b2fc77995eda29704d3a6f04ccc834e",
+        "main.js": "46fa48086ec29620ac78c474440fdcb68c69178540a4e37b07fa087d6b46b038"
       }
     },
     {
@@ -139,6 +181,34 @@
       "sha256": {
         "manifest.json": "a5ea87f19137fdb4d770d249faae97dcda48b4c320ade9b59658b69f680897af",
         "main.js": "5f59ad4e21da7d272ee1efd76fd21e18b9f640524006325a35f5d437147b75a1"
+      }
+    },
+    {
+      "id": "hongguonew2",
+      "name": "红果短剧（连季）",
+      "version": "1.0.2",
+      "description": "红果短剧连季版：多季拼成一条连续集数，自动下一集可跨季；真人剧/漫剧/AI剧/听书/小说，搜索弹幕，快速起播；选集纯数字一排5个方框",
+      "api": 1,
+      "adult": false,
+      "repo": "mnyyds/hongguonew2",
+      "tag": "v1.0.2",
+      "sha256": {
+        "manifest.json": "e8532292530bfe3f76870dc2a03678d58e8c3acffaf465ecc23ffe12353794a0",
+        "main.js": "91c546f8cf70f1e94808991b009a7d9e8ba076a8194b2ec6a48baeedca9d2286"
+      }
+    },
+    {
+      "id": "hsck123",
+      "name": "黄色仓库·hsck123",
+      "version": "1.0.1",
+      "description": "黄色仓库 hsck123.com · 自动追踪镜像域名（记住的域名 + 页面镜像提示 + hsckN.u0u0.cc + hsckN.cctv38.com 号段探测 + 短域名 301 兜底）· 11 个分类（最新/国产新片/國產舊篇/无码中文字幕/有码中文字幕/日本无码/日本有码/骑兵破解/国产视频/欧美高清/动漫剧情）· 站内搜索（自动带 search2 token）· 详情页取正片 m3u8 直连 · 封面自动换成 CDN 域名（裸 IP 封面用播放目录的 vod.jpg 顶掉）",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/hsck123",
+      "tag": "v1.0.1",
+      "sha256": {
+        "manifest.json": "a81b5d6327a9049492f33c531a265c455c11f571a27c6eb989d2b7b1d6c56876",
+        "main.js": "a521b225b3c860ca279bba583a57f272cd16472866d1b421775dc617ae7abfc3"
       }
     },
     {
@@ -237,6 +307,20 @@
       "sha256": {
         "manifest.json": "ee4cc7ed52548bbfebaf8bb85871776ce665a645c7dedef1d0c93af01667bdaa",
         "main.js": "9d886e67b1e36ed0911b9b701292fe578d6de505fe2f0e4ac8bd6d5abc950767"
+      }
+    },
+    {
+      "id": "jable",
+      "name": "Jable",
+      "version": "1.2.2",
+      "description": "Jable.tv · 最近更新/热门/新片/标签 · 搜索 · HLS · 作者 TNJKL",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/jable",
+      "tag": "v1.2.2",
+      "sha256": {
+        "manifest.json": "11e46e2333d1d2ab9c461ef6dafb0fddba2e2b7a93666f278696943e7320d7f5",
+        "main.js": "8217927bde03a3ff06dbf62f5d9e3e9cc6a2a46c967105e5e266442847c93262"
       }
     },
     {
@@ -377,6 +461,20 @@
       "sha256": {
         "manifest.json": "8d7c1e5d2e92dcc70f37310416b1320ce595f3dba1830eef570bf665e2c934e6",
         "main.js": "12f676e06f4ba4911a76e8780c62692d7259124bb6a03c6fa7ddfdcbae4c6a93"
+      }
+    },
+    {
+      "id": "youzi",
+      "name": "柚子短剧",
+      "version": "1.0.5",
+      "description": "柚子短剧：发布页优先自动抓取最新线路并验证，已学域名缓存切换，AI短剧/AI换脸/AI成人视频全分类加动态题材标签，播放走官方授权接口",
+      "api": 1,
+      "adult": true,
+      "repo": "mnyyds/youzi",
+      "tag": "v1.0.5",
+      "sha256": {
+        "manifest.json": "4f3edae4ced68ced4c48bb8b1f53c6ac6dd7577789f2cfa11cd141b4ef296d01",
+        "main.js": "c88eab4f7f9c223b9f2f291f9fe7496de0c810728cb965f2073fb5aa0f5287e1"
       }
     },
     {
