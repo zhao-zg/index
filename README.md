@@ -43,5 +43,5 @@
 - https://raw.githubusercontent.com/zhao-zg/index/main/subscriptions/cms.json
 - https://cdn.jsdelivr.net/gh/zhao-zg/index@main/subscriptions/cms.json
 
-只收录实测可用的 MacCMS 采集接口，同一后台的镜像只留一条，不区分线路。维护时先运行 `python3 scripts/check_subscription.py subscriptions/cms.json --probe` 验证格式和可用性，失效的接口直接删掉；新增接口先用 `--probe` 确认能返回 `ac=videolist` 再提交。推送后工作流会校验格式并清理 CDN 缓存。
+只收录 MacCMS 采集接口，同一后台的镜像只留一条（非凡、卧龙、无尽这类多域名镜像不重复收）。应用导入订阅时会逐个探测站点，连不上的自动跳过，所以列表里可以保留暂时失效的接口。维护时用 `python3 scripts/check_subscription.py subscriptions/cms.json --probe` 查看哪些已经不通，长期失效的再删。推送后工作流会校验格式并清理 CDN 缓存。
 
