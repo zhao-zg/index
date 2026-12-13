@@ -20,6 +20,7 @@ DYNAMIC_HOST_MAX = 8
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+$")
 CAPABILITIES = {
+    "live",
     "search", "account", "suggestions", "recommendations", "danmaku", "devices",
     "rankings", "seasons", "cover", "metadata", "catalogState", "mediaAuth",
 }
