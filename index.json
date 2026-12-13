@@ -338,20 +338,6 @@
       }
     },
     {
-      "id": "jinying",
-      "name": "金鹰资源",
-      "version": "1.0.2",
-      "description": "金鹰资源：MacCMS 采集接口，12 万条片库，分类、搜索、详情与播放。",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/jinying",
-      "tag": "v1.0.2",
-      "sha256": {
-        "manifest.json": "13452f4ad02689ba7e76166005df391c779bea785b754f0bbdaf4ca97147a8e0",
-        "main.js": "965904403fa4153b9ad0d27d4b39f94419c09de39aa01944b52b8d9dcabff19a"
-      }
-    },
-    {
       "id": "lvguo-duanju",
       "name": "绿果短剧",
       "version": "1.0.1",
@@ -363,34 +349,6 @@
       "sha256": {
         "manifest.json": "9b0230e289d753cacc41ba532364c60cb19681f13bf3e560460662df0caf6684",
         "main.js": "4391a18081601e3ee1675a1169d6dadd9b1f20d6520bfe0e4e2e68f4099eda13"
-      }
-    },
-    {
-      "id": "mdzy",
-      "name": "魔都资源",
-      "version": "1.0.2",
-      "description": "魔都资源：MacCMS 采集接口，独立 modum3u8 线路，分类、搜索、详情与播放。",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/mdzy",
-      "tag": "v1.0.2",
-      "sha256": {
-        "manifest.json": "07463ea2787ef3261fde0d87af0881c2aa89e6ce6400410f8faaece97d2400a1",
-        "main.js": "0798368135c3ecce045471606995c9e32f606042c5a7214928876ac749492cef"
-      }
-    },
-    {
-      "id": "mg",
-      "name": "MG资源",
-      "version": "1.0.2",
-      "description": "MG资源：MacCMS 采集接口，m3u8 线路，分类、搜索、详情与播放。",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/mg",
-      "tag": "v1.0.2",
-      "sha256": {
-        "manifest.json": "90386771d816a136645b17501243615d77df1fe8e6d53afd07fdf26aafb5598c",
-        "main.js": "86c0d5b8b5f03db04b346e4f820f8e05bc6013091032d967b5bf5f548bb7a5b9"
       }
     },
     {
@@ -433,20 +391,6 @@
       "sha256": {
         "manifest.json": "13c9b01f5ef990764164ba8d579f5b52e8af6ff34dcaf635b3ac75c68a2fc081",
         "main.js": "2774ae356e9cf8b0b561fe07ad501a3c898c6b9f56b1022574d0d2e18b8d3b13"
-      }
-    },
-    {
-      "id": "uku",
-      "name": "U酷资源",
-      "version": "1.0.2",
-      "description": "U酷资源：MacCMS 采集接口，ukyun + ukm3u8 双线路，分类、搜索、详情与播放。",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/uku",
-      "tag": "v1.0.2",
-      "sha256": {
-        "manifest.json": "3cb0021798dc71c3e4feca481241317b79047a4f9cf1ac96c4e2e6d8dd0a2fc3",
-        "main.js": "de665564c7f43c90890d314f304ddc43bae4c9dbe8c908184ced39f60873e405"
       }
     },
     {
@@ -503,20 +447,6 @@
       "sha256": {
         "manifest.json": "5fb9d0c576a17689380aa70fe405d85a80ef1c6cdb7da763c159b602b57876ba",
         "main.js": "36e07995039676a2fea92635f396801e24b6b911c63abefb73784e12be5a603d"
-      }
-    },
-    {
-      "id": "zy360",
-      "name": "360资源",
-      "version": "1.0.2",
-      "description": "360资源：MacCMS 采集接口，360zy 线路，分类、搜索、详情与播放。",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/zy360",
-      "tag": "v1.0.2",
-      "sha256": {
-        "manifest.json": "be9d4f2c5d89fdd1c6787eb76a4cd4bdb3864bd26b1c18eb86649b398279a86a",
-        "main.js": "9e21c538532463d3de4531f850888ef6f39e1b98925de718e283ecfa327db678"
       }
     }
   ]
