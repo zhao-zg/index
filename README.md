@@ -35,3 +35,13 @@
 ## 撤下
 
 违反上述要求、站点长期失效或站点权利人要求时，从 `modules.json` 删除该仓库，下次更新时从索引移除。已安装的用户不受影响，只是不再收到更新。
+
+## 采集订阅
+
+`subscriptions/cms.json` 是官方维护的采集站订阅，在应用「订阅」页导入下面任一地址即可：
+
+- https://raw.githubusercontent.com/zhao-zg/index/main/subscriptions/cms.json
+- https://cdn.jsdelivr.net/gh/zhao-zg/index@main/subscriptions/cms.json
+
+只收录实测可用的 MacCMS 采集接口，同一后台的镜像只留一条，不区分线路。维护时先运行 `python3 scripts/check_subscription.py subscriptions/cms.json --probe` 验证格式和可用性，失效的接口直接删掉；新增接口先用 `--probe` 确认能返回 `ac=videolist` 再提交。推送后工作流会校验格式并清理 CDN 缓存。
+

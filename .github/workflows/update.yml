@@ -6,7 +6,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [modules.json]
+    paths:
+      - modules.json
+      - "subscriptions/**"
+      - scripts/check_subscription.py
 
 permissions:
   contents: write
@@ -20,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 校验订阅
+        run: python3 scripts/check_subscription.py
       - uses: actions/checkout@v4
         with:
           repository: guoapp-modules/.github
@@ -60,8 +65,10 @@ jobs:
       - name: 清理 CDN 缓存
         if: always()
         run: |
-          if curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/zhao-zg/index@main/index.json" > /dev/null; then
-            echo "已清理 jsDelivr 的 index.json 缓存"
-          else
-            echo "::warning::清理 jsDelivr 缓存失败，cdn.jsdelivr.net 可能继续返回旧索引"
-          fi
+          for path in index.json subscriptions/cms.json; do
+            if curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/zhao-zg/index@main/$path" > /dev/null; then
+              echo "已清理 jsDelivr 的 $path 缓存"
+            else
+              echo "::warning::清理 $path 缓存失败，cdn.jsdelivr.net 可能继续返回旧内容"
+            fi
+          done
