@@ -94,12 +94,6 @@
       "api": "https://api.wujinapi.com/api.php/provide/vod"
     },
     {
-      "key": "ds05",
-      "name": "都司资源",
-      "type": 1,
-      "api": "http://y.ds05.cn/zyapi.php"
-    },
-    {
       "key": "feifan",
       "name": "非凡资源",
       "type": 1,
@@ -182,12 +176,6 @@
       "name": "豆瓣资源",
       "type": 1,
       "api": "https://dbzy.tv/api.php/provide/vod"
-    },
-    {
-      "key": "piaoling",
-      "name": "飘零资源",
-      "type": 1,
-      "api": "https://p2100.net/api.php/provide/vod"
     },
     {
       "key": "modudongman",
