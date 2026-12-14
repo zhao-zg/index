@@ -328,20 +328,6 @@
       "path": "dsd"
     },
     {
-      "id": "duanju-one",
-      "name": "短剧one",
-      "version": "1.0.0",
-      "description": "AI 短剧 · 分类浏览 · 在线搜索",
-      "api": 1,
-      "adult": true,
-      "repo": "guoapp-modules/duanju-one",
-      "tag": "v1.0.0",
-      "sha256": {
-        "manifest.json": "551a90ba157ecccc2cd4954dc1ad6a447266e00913fa3e5129beb7bb8dc8f581",
-        "main.js": "2a1c90aae400cffb9d505abf058dbb74b57823286252de73fa9cade1e6089426"
-      }
-    },
-    {
       "id": "duanju51",
       "name": "51短劇",
       "version": "1.0.329",
@@ -655,20 +641,6 @@
         "main.js": "69d77e18a7f5dd7736cbb47c7cde334a903669404174ae599ba38d5bb4311ef2"
       },
       "path": "hanxiaoquan"
-    },
-    {
-      "id": "heitao",
-      "name": "黑桃",
-      "version": "1.0.1",
-      "description": "分类短剧 · 在线搜索",
-      "api": 1,
-      "adult": true,
-      "repo": "guoapp-modules/heitao",
-      "tag": "v1.0.1",
-      "sha256": {
-        "manifest.json": "a5ea87f19137fdb4d770d249faae97dcda48b4c320ade9b59658b69f680897af",
-        "main.js": "5f59ad4e21da7d272ee1efd76fd21e18b9f640524006325a35f5d437147b75a1"
-      }
     },
     {
       "id": "hentaihaven",
@@ -1761,20 +1733,6 @@
         "main.js": "6921e47de539efc7888a7e1d2787cbefed118b16e364d546182fee0da128204e"
       },
       "path": "supjav-cookie"
-    },
-    {
-      "id": "taiquan",
-      "name": "泰圈",
-      "version": "1.0.0",
-      "description": "泰剧 · 泰影 · 华语 · 短剧",
-      "api": 2,
-      "adult": false,
-      "repo": "guoapp-modules/taiquan",
-      "tag": "v1.0.0",
-      "sha256": {
-        "manifest.json": "13c9b01f5ef990764164ba8d579f5b52e8af6ff34dcaf635b3ac75c68a2fc081",
-        "main.js": "2774ae356e9cf8b0b561fe07ad501a3c898c6b9f56b1022574d0d2e18b8d3b13"
-      }
     },
     {
       "id": "thdh",
