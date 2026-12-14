@@ -1180,21 +1180,6 @@
       "path": "mangabz"
     },
     {
-      "id": "mangacopy",
-      "name": "拷貝漫畫",
-      "version": "1.0.385",
-      "description": "拷貝漫畫（mangacopy）漫畫模組：分類篩選、排行榜、推薦、搜尋聯想、多組章節閱讀與畫質／線路切換",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.1",
-      "sha256": {
-        "manifest.json": "3e4b7ee14d4131c04bf31873081a4cd9cec4822ae3a9b871fd809f1ed6c1c6fb",
-        "main.js": "e0b92f5bf98189f3ec64361125aaca4935bfd3b83670fcd77b48938c3c95cc4f"
-      },
-      "path": "mangacopy"
-    },
-    {
       "id": "mangadex",
       "name": "MangaDex",
       "version": "1.0.397",
@@ -1600,21 +1585,6 @@
       "path": "rouvideo"
     },
     {
-      "id": "ruyi",
-      "name": "如意资源",
-      "version": "1.0.433",
-      "description": "影视站源：电影、连续剧、综艺、动漫与短剧分类浏览、搜索与在线播放（接口版本1）",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.1",
-      "sha256": {
-        "manifest.json": "dad5cab2493a25480c0484f55b0bfc2e9e5ca4f2bc931734a151de61dadac9d7",
-        "main.js": "5b9a7cea5e1a129789d0f671625be464f81fb3182d686241f089f01bb8b2237d"
-      },
-      "path": "ruyi"
-    },
-    {
       "id": "sehuatang",
       "name": "98堂 (色花堂)",
       "version": "1.0.466",
@@ -1808,21 +1778,6 @@
         "main.js": "e980b6c294f60cde438ba9b9a7e66718a67fd683807252c5e0806dceda6852fc"
       },
       "path": "tubesafari"
-    },
-    {
-      "id": "tvlive",
-      "name": "自訂 m3u 電視直播",
-      "version": "1.0.354",
-      "description": "自訂 m3u 電視直播：在模組設定新增 m3u/m3u8 播放列表地址（可多個，逐條管理），自動解析頻道分組與台標，同名頻道多條線路可切換",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.1",
-      "sha256": {
-        "manifest.json": "0f17eb1534d95f4f704f2ce045756dc387253afb1c828b4815ab82691a7fffa8",
-        "main.js": "5f5283011a3ca686f79215d9d97a2cffd691745076b11277351bb5a76be64fde"
-      },
-      "path": "tvlive"
     },
     {
       "id": "tx634",
@@ -2078,21 +2033,6 @@
         "main.js": "9738cf1571547e4d018d2e55231daf970226614b6b9aaacf0fbaf000719b0e58"
       },
       "path": "xykk"
-    },
-    {
-      "id": "yeguo",
-      "name": "野果",
-      "version": "1.0.412",
-      "description": "分类短剧 · 在线搜索",
-      "api": 1,
-      "adult": true,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.1",
-      "sha256": {
-        "manifest.json": "dbcb049b9bcac7230b879ea45b5fd9bd7341fc77ecfdebb65b529a8d2f93e041",
-        "main.js": "b547cfef6049b2410474eb8c6c3c9f5390fd215b445e4c36aa8281877afefec9"
-      },
-      "path": "yeguo"
     },
     {
       "id": "yeguo",
