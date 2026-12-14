@@ -2,32 +2,64 @@
   "format": 1,
   "modules": [
     {
-      "id": "4kvm",
-      "name": "4K影视",
-      "version": "1.0.0",
-      "description": "4K影视：4K 电影、电视剧、动漫、综艺，分类、搜索、详情与播放（由 WeBox 模块移植，WASM 播放签名已用纯 JS 重写）",
+      "id": "17rip",
+      "name": "17RIP",
+      "version": "1.0.453",
+      "description": "限制级站源：AV、国产、动漫、OnlyFans、网曝门与演员合集分类浏览、搜索、推荐与在线播放",
       "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/4kvm",
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
       "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "a1388982a7cca58782bfb59e1c6b621a57155520753272109befab6d4b8abb3b",
-        "main.js": "fd1353373482fb2b3378ec00f4d9c145db2f07c8574aca08ed3a226ec88c73f7"
-      }
+        "manifest.json": "810d507edb1e54107a64a758f159ced48e108b50215d5306b09c907fe3c9097e",
+        "main.js": "e68e5fd3281a5f561945ac6e9caf6ad8e7b72c7fc0af0c4005ae6efc0b06b49f"
+      },
+      "path": "17rip"
+    },
+    {
+      "id": "69shuba",
+      "name": "69書吧",
+      "version": "1.0.422",
+      "description": "69書吧（69shuba.com）小說模組：分類瀏覽、完結篩選、人氣/點擊/更新排行榜、搜尋與聯想、推薦書流、作者跳轉、書架同步與正文閱讀（站點啟用 Cloudflare，可在模組卡用瀏覽器驗證／登入）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "f31ac4a30f17972b4744ba4eaca64833c0945ca8d4173e71930d79eec7655bbf",
+        "main.js": "6057045a1f0aa5174094722a52587acc440535b10d25a7d10f8f014b4e60e1cb"
+      },
+      "path": "69shuba"
+    },
+    {
+      "id": "7mmtv",
+      "name": "7MMTV",
+      "version": "1.0.260",
+      "description": "7mmtv.sx JAV 模組，含分類、FC2 專區、搜尋與 SP 播放解析（480p/720p m3u8）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ed05cf71e84673848d5ce36db97b653c92241767e257d8c5251637d7173a625b",
+        "main.js": "ad4c394a1d1d71089c0c172d549381d893fd8a5f9aa2b24b2c3134283ccd89fd"
+      },
+      "path": "7mmtv"
     },
     {
       "id": "ai2048",
-      "name": "2048AI",
-      "version": "1.0.1",
-      "description": "2048AI短剧。v1.0.7 播放：与官网一致走 decode 取新鲜签名分片；补全 jpe/jpb/jpc/jpf/spg 路径；去掉硬编码 720；播放时再解析地址。封面：cover 回退保留。",
+      "name": "2048AI短剧",
+      "version": "1.0.415",
+      "description": "2048AI短剧。封面：声明 cover 能力；hr-ai 短剧封面加载失败时回退到第一集视频封面（经 image/proxy 解密）；详情页主动替换为可用封面。排序筛选（最新／最多观看／最高评分／最多点赞）、作者演员、集数纯数字标题。",
       "api": 1,
       "adult": true,
-      "repo": "mnyyds/ai2048",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "53c7f312e733d52d3936827240cfdde7d921228d49cf7447215ebedd58f5873d",
-        "main.js": "41190d15bcb82023ef560d7bfeb64aa60ecb0c813546b79aee38e9318b9a815c"
-      }
+        "manifest.json": "812d510cda3ffe40af2a42b9674a938f89abdd69b0bb48a84411c30d12942135",
+        "main.js": "0dd9e3155146bf126919f8b5c283b16c9ed2eed1f052a4c9afd5eed3055a4a75"
+      },
+      "path": "ai2048"
     },
     {
       "id": "aigo",
@@ -58,32 +90,139 @@
       }
     },
     {
+      "id": "alicesw",
+      "name": "爱丽丝书屋",
+      "version": "1.0.472",
+      "description": "爱丽丝书屋（alicesw.com）：全本/连载小说阅读、分类筛选、排行榜与搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "d1cec9395ca9e39148eadf53984d883215c09ae6b93580cd5e0bc3d846f01c46",
+        "main.js": "5ffa26cfc6f404950bb3c80c51f782500afc087986085ffa8e7781c972f6cb8b"
+      },
+      "path": "alicesw"
+    },
+    {
+      "id": "av123",
+      "name": "123AV",
+      "version": "1.0.303",
+      "description": "123AV JAV 模組：熱門／最新上市／有碼無碼分類與熱門類型、類型／年份／排序篩選、搜尋、推薦與 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "5b5cfa178eebc5e85431de87e3df9aae922a62fadd6ef15dfb979da412104f00",
+        "main.js": "46a70fc429cee1421ab5cbd4a3ade9b43e043c0022a5ff02b11503ffe3abd561"
+      },
+      "path": "av123"
+    },
+    {
+      "id": "baozimh",
+      "name": "包子漫画",
+      "version": "1.0.181",
+      "description": "包子漫画（baozimh / webmota）漫畫模組：國漫／日漫／韓漫及題材分類瀏覽、搜尋、章節閱讀（多鏡像自動回退；需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "010b978c627684ba3f60fc00f711b4787b9a9bb761c7e83e68c9ebe86dccd6c0",
+        "main.js": "ac075b16aad0197667c88d6f80558d4821c92b25dd5387a507f573d1dc194465"
+      },
+      "path": "baozimh"
+    },
+    {
       "id": "beabox",
       "name": "笔盒",
-      "version": "1.0.1",
+      "version": "1.0.132",
       "description": "分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/beabox",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "a9bad28677eefb7b454647c031694f2fb3d279dbde24a423d081349578d4928a",
-        "main.js": "0daff652429bdc456f7cd873f6fbe4bdf81a33ef634618239313430f1de4ab57"
-      }
+        "manifest.json": "9f8b86538f75f9a451ac419cb413bc80ed65fb842ff2a5cfdbd0c4253efb2744",
+        "main.js": "e00daed14dae8ec39e30dd471ad446a853d6ffbf08a0209e1fd88f2e7e926b8a"
+      },
+      "path": "beabox"
+    },
+    {
+      "id": "bl911",
+      "name": "911爆料",
+      "version": "1.0.358",
+      "description": "911爆料吃瓜站：首頁／今日大瓜等 28 分類、搜尋、推薦與正文多視頻 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "be46235d97f7a489188263035bec04284f1698bca8ac37d56a5d3f53619e190c",
+        "main.js": "dfbb3ccd79fce93af1a0a14bcd01731c34f410dc76072cdab5651b2d6fc2f1e4"
+      },
+      "path": "bl911"
+    },
+    {
+      "id": "cam4",
+      "name": "CAM4",
+      "version": "1.0.199",
+      "description": "CAM4 公開直播間：女性／男性／跨性別／情侶分類、熱門／最多觀看／最新排序與標籤篩選、主播搜尋、HLS 直播播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ad137777685ec9f5887cedbbf39754ebace544431ffb6f9495be2f2ee3aa6226",
+        "main.js": "4ee3cd975badf4481a8b81dbde9cc59d864031075efb5427dadc239168f3fbf8"
+      },
+      "path": "cam4"
+    },
+    {
+      "id": "camwhoresbay",
+      "name": "CamwhoresBay录播",
+      "version": "1.0.198",
+      "description": "CamwhoresBay 亞洲錄播：韓國／日本／中國主播錄播、排序篩選、搜尋、推薦與 MP4 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ca3f06ba4b767394a5b7af31062271ebd21cc06e3c0b531d780115ce15c05b3d",
+        "main.js": "78b65403d5f30a2b35fb0a2fa0a9691eb2f4ee42b14a0c609783f074ce904500"
+      },
+      "path": "camwhoresbay"
+    },
+    {
+      "id": "cat3movie",
+      "name": "Cat3Movie",
+      "version": "1.0.279",
+      "description": "Cat3Movie 亞洲成人影視：韓國／日本／中國／泰國／菲律賓／歐美／TBONX 分類、搜尋與直連播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "98845487320945e4fb2edeb23638c874872ccb7b5ca33473d29dde67aeffe853",
+        "main.js": "a74fdadc777a5d8cb6e15d519a9833da8476fb5ee32a5f310d18d6cbe1059ee0"
+      },
+      "path": "cat3movie"
     },
     {
       "id": "chaoliu",
       "name": "潮流AV",
-      "version": "1.0.9",
+      "version": "1.0.402",
       "description": "分类视频 · 在线搜索 · 1080P/720P",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/chaoliu",
-      "tag": "v1.0.9",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "c515430b6c0dd8adb80b275d86f78b4cf8f3b0a98d5fad3b887726e95bd810b1",
-        "main.js": "5170db1d7c33875dd9db0239645111b6c17ed8e3b69ac1b4a150dea1e7e75d79"
-      }
+        "manifest.json": "68483eaf1e28ee8246148224ea1286f0709b82222c7d96b1de2f575dda6c60dc",
+        "main.js": "e652c75704588629b52fdb8645a8e6f95a58f62e89cd7926df5cd57a3e6e3d6f"
+      },
+      "path": "chaoliu"
     },
     {
       "id": "chengguo",
@@ -100,18 +239,94 @@
       }
     },
     {
+      "id": "cosplaytele",
+      "name": "CosplayTele",
+      "version": "1.0.204",
+      "description": "CosplayTele Cosplay 寫真圖集模組：熱門／最新／裸露／Ero 分類、分級與作品篩選、角色搜尋、整套寫真閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "d34a31b144649569b5f72e3251350d1b6e65b6c88065bb18bb1dbc370f4d2852",
+        "main.js": "10023c7b35aca55c6c4a86d90e573e97cecddf475378fc56ba112ab087ca77d9"
+      },
+      "path": "cosplaytele"
+    },
+    {
+      "id": "crdj91",
+      "name": "91成人短劇",
+      "version": "1.0.394",
+      "description": "91成人短劇（91crdjai.com）：成人短劇／成人漫劇／真人劇／成人視頻／熱播榜、搜尋、多集切換與 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "a18795ed2f7418cfe1e6755ec6fc38d86fec7f427bbd18d9672118cfeb9d9b41",
+        "main.js": "5c2ae3e984a0354d8d35f9f15bf0ff87796b33b6498298cd0954ac52cafc8384"
+      },
+      "path": "crdj91"
+    },
+    {
+      "id": "czzy",
+      "name": "廠長資源",
+      "version": "1.0.414",
+      "description": "廠長資源（www.4kcz.com）：最新電影／豆瓣Top250／高分影視／華語／歐美／日本／韓國／印度／俄羅斯／加拿大電影／國產劇／美劇／韓劇／日劇／番劇／劇場版分類、關鍵字搜尋與 1080P MP4 直連播放",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "7398e0750d4350f06c19d24edcfdf32e8b0910cbb1858fbc7cb1ee8b9792eee0",
+        "main.js": "80b0f9bc900b184f392938fde6937bc55190164ce747efb1b0c2d1405e403fe9"
+      },
+      "path": "czzy"
+    },
+    {
+      "id": "danbooru",
+      "name": "Danbooru",
+      "version": "1.0.200",
+      "description": "Danbooru（danbooru.donmai.us）圖片圖集模組：熱門／評分／最新、標籤搜尋、分級篩選、單圖閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "0e6cefef9e81259009ade36b41edb97a96675ec208ffa377492d909ba768cdc9",
+        "main.js": "661c0c130adac24989ba13322b467a91e3e435a3b6176bdf7a97cb949757e285"
+      },
+      "path": "danbooru"
+    },
+    {
+      "id": "ddys",
+      "name": "低端影視",
+      "version": "1.0.369",
+      "description": "低端影視（ddys.cloud，官方備用域名 ddys.fyi／ddys.ceo／ddys.io 同站兜底）：首頁、電影、劇集、綜藝、動漫五分類，排序／分類／地區／年份篩選，搜尋，詳情多源 m3u8 可選線路播放，站方狀態徽章",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "e441d5e45ae9dd4517404977aeadd1b46e9100abad3fd0bcd5a49be42582edbc",
+        "main.js": "04bf24d166fd31dd02e2242c37c0a2daac345ac3b473f0675c62aae16e6572f2"
+      },
+      "path": "ddys"
+    },
+    {
       "id": "dsd",
       "name": "帝果",
-      "version": "1.0.1",
+      "version": "1.0.395",
       "description": "分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/dsd",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "20ae6c86a0d72e174eb8004ad32905bdefdec2a323c40a24bf65445221cc6565",
-        "main.js": "265afa272ac65273ec5d01b815d7905de3566c4329b57e131f854ec8105dbbbc"
-      }
+        "manifest.json": "baee95ea86d2b6c421fc21b5bf7faca06338291a098c9cfd77156f659d14f3f8",
+        "main.js": "6a5625b3e7557dd27a564b7a3c382be231cccb7ced9652b50ed2404e4545f564"
+      },
+      "path": "dsd"
     },
     {
       "id": "duanju-one",
@@ -128,46 +343,319 @@
       }
     },
     {
+      "id": "duanju51",
+      "name": "51短劇",
+      "version": "1.0.329",
+      "description": "51短劇：AI成人短劇、51原創、AI漫劇、AI換臉、AI魔改、專題、排行榜，含搜尋與簽名 HLS 播放（轉自上游 i短剧插件）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "db0ca7f698de503e12f22f8cb3565633c630934eda5a0ceecaa1309ad8adc3ae",
+        "main.js": "5fce542f0fbdcda4fe86045e3571f227387831f0e679b7dbdedd6f2ad2288134"
+      },
+      "path": "duanju51"
+    },
+    {
+      "id": "duanju57",
+      "name": "57短劇",
+      "version": "1.0.328",
+      "description": "57短劇：成人AI短劇、連載、熱播、人氣、高分，含搜尋與 HLS/MP4 播放（轉自上游 i短剧插件）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "21a68014d4b709d8b8c9c0c62b759c42a08b7bf78ec4049d2278550e4a63c5a0",
+        "main.js": "df5e1993fe4ef250a86ae78d68a756aaa16165611cf017631eb3cbbd0b58cf53"
+      },
+      "path": "duanju57"
+    },
+    {
+      "id": "duanjuhe",
+      "name": "短劇合集",
+      "version": "1.0.333",
+      "description": "短劇合集：影視天堂／量子片庫／非凡片庫／如意片庫四庫短劇聚合，最新混排、分庫瀏覽與跨庫搜尋",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "490bd856fd50a4f1d4affed5080f85949d5a1e20dbda950b16d657a94c4024a7",
+        "main.js": "64f5523e547c3b7b0458daacd7e3a472246f0050f18352fbfe198a77b7a7e722"
+      },
+      "path": "duanjuhe"
+    },
+    {
+      "id": "duodu",
+      "name": "多读短剧",
+      "version": "1.0.319",
+      "description": "短剧 · 甜宠/逆袭/热血/现代/古代分类",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "e3fbf3990577de1e08ff537f64eb17152ec0f8062c014e719fcd1ea237f44e37",
+        "main.js": "0a255b5db5c62d27df9237a581eaec84149d80fbe607da6be5118c8ecbf98f45"
+      },
+      "path": "duodu"
+    },
+    {
+      "id": "ehentai",
+      "name": "E-Hentai",
+      "version": "1.0.183",
+      "description": "E-Hentai 畫廊模組：最新／當前熱門／排行榜、分類與語言篩選、標籤語法搜尋、整本閱讀；可登入 E-Hentai 帳號（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "04f5851d8a98637b72090e5114cae0888712ead4f5e3188bccc321569ee19f81",
+        "main.js": "2a8818ad3ea3627f2630db5fe2acbe8aebb6a1bf70aef01fd7ea343c2eb28ce1"
+      },
+      "path": "ehentai"
+    },
+    {
+      "id": "emby",
+      "name": "Emby/Jellyfin",
+      "version": "1.0.287",
+      "description": "连接你的 Emby / Jellyfin 服务器（在本应用的模块页登录后使用）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ec5ef5d26443b45a1693a7e9b5e4234abd7ceb51a062b67b7c895196c491f74e",
+        "main.js": "d13073beb7464eaf246af373ec9d9f035422d5278eb7f3fce095c00f00db9f5b"
+      },
+      "path": "emby"
+    },
+    {
+      "id": "eporner",
+      "name": "Eporner",
+      "version": "1.0.255",
+      "description": "Eporner 官方公開 API：分類瀏覽、搜尋、HLS + MP4 多畫質播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "6b287be2cbbde6eb3e8de1a6a1f35ea1ba18ed0a4cda6de362eb9a3fc27109d6",
+        "main.js": "3a63dfa04d9cc4ebd729546c8ea1cdf317687186e3128a5503a5d79421ae1b39"
+      },
+      "path": "eporner"
+    },
+    {
+      "id": "eroasmr",
+      "name": "EroASMR",
+      "version": "1.0.189",
+      "description": "EroASMR 真人 ASMR 影片：最新與九大分類、排序／分類篩選、搜尋、推薦與 MP4 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "4bb9c9de799009ee605c99bba3f9beb38b6f2d1d86683ab5f2edf7507b882683",
+        "main.js": "689bdb7d908db30933e34e96ff2a488d85d3fe331a840d637095ef63411862f4"
+      },
+      "path": "eroasmr"
+    },
+    {
+      "id": "fanqie",
+      "name": "番茄小说",
+      "version": "1.0.353",
+      "description": "番茄小说（fanqienovel.com）小说模組：书城推荐、排行榜、搜尋、目錄與正文閱讀（需 app 小說閱讀器；正文字體混淆喺模組內解碼）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "b78242438f2a013dfbb53132a3b28e5bae8e4946f9bdebd195ee84a2494cf2fb",
+        "main.js": "4f1f80cbd25fa0ee91da90f08c3cef9c5049b4b2b6f170efa877252d599c23f2"
+      },
+      "path": "fanqie"
+    },
+    {
+      "id": "fenghuang",
+      "name": "鳳凰短劇",
+      "version": "1.0.336",
+      "description": "鳳凰短劇：AI 成人短劇、AI 成人漫劇、AI 劇集，全站免費 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ec247b8fc44b5b46de56f78aa67799c4b6f09c2a2051a2b3b8e834aac148047b",
+        "main.js": "cbc2c9242b3ab983585c174088f6f0b54fbbdcbaf0e500b1d5e87c1dab4c6586"
+      },
+      "path": "fenghuang"
+    },
+    {
+      "id": "fourkvm",
+      "name": "4k影视",
+      "version": "1.1.4",
+      "description": "4kvm.net 影视站适配，含分类、筛选、搜索与播放解析",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "f96393e0fcb4348d424e5c454ad1c1d80850c49ee090068320855fba2874fbc4",
+        "main.js": "9b5161564a7e11766fe36370bdf3471780fd52d9a701542d328de59a256693fb"
+      },
+      "path": "fourkvm"
+    },
+    {
+      "id": "gelbooru",
+      "name": "Gelbooru",
+      "version": "1.0.201",
+      "description": "Gelbooru（gelbooru.com）圖片圖集模組：熱門／評分／最新、標籤搜尋、分級篩選、單圖閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "27c3b27a49abdc8ee1718ece9df481dfd3fb2ec0abfe22257da84fab23e78f2b",
+        "main.js": "421f34a2a10e2bfb703ab486afc8e4625a987dc733eab9ab427652e47670ac5f"
+      },
+      "path": "gelbooru"
+    },
+    {
+      "id": "gimy",
+      "name": "Gimy愛劇迷",
+      "version": "1.0.420",
+      "description": "Gimy愛劇迷（aigm.tv）：電視劇／電影／動漫／綜藝／短劇／陸韓美日台港劇／動作／喜劇／愛情／科幻／恐怖／劇情／戰爭／動畫電影／海外劇／AI漫劇共22分類、排序篩選、詳情選集與多線路 HLS 直連播放；站方 Cloudflare 會擋直連請求，可在模組卡用瀏覽器驗證",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "8938b1893ef954593a2f2ac85878d5704d98c165551185ef3e48f0bb3267ae39",
+        "main.js": "02a4459c4c8a5d01b007163820e885a51fb057f881604317789667f6b7748ae3"
+      },
+      "path": "gimy"
+    },
+    {
+      "id": "girigirilove",
+      "name": "GiriGiri愛動漫",
+      "version": "1.0.411",
+      "description": "GiriGiri愛動漫（bg.girigirilove.com）：日番／美番／劇場版／真人番劇分類篩選（排序／類型／季度／語言／改編／版本／年份）、演員、免驗證碼搜尋、搜尋建議、推薦流、首選線路 HLS 播放",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "6fc47561b99c93b878704f784ecc67e8ca98f615c65c76cb313142b6fcb88e59",
+        "main.js": "344b0e240491edd1f6bbdb31353c9736cdf4e3973bd074ba2d737be60377a273"
+      },
+      "path": "girigirilove"
+    },
+    {
+      "id": "gravurelab",
+      "name": "GravureLab",
+      "version": "1.0.441",
+      "description": "GravureLab（gravurelab.com）：日韓華語寫真圖集、Cosplay、標籤分類與搜尋",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "0ed2588f8db13e7d011af2ae6177f1f84591dcea62655573275b6579d93df0c2",
+        "main.js": "67c5fda4ff02d6304e53efa1742dc2d179fdabd9e033c473353786f4aa5f8138"
+      },
+      "path": "gravurelab"
+    },
+    {
       "id": "guipian",
       "name": "鬼片",
-      "version": "1.0.1",
+      "version": "1.0.268",
       "description": "鬼片 · 电视剧 · 动漫",
       "api": 1,
       "adult": false,
-      "repo": "guoapp-modules/guipian",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "bbfd41262474a930e7317347555fc9e97beb0672de8ff0bcff74374c3ce25098",
-        "main.js": "63c43a0c808b915ea55952c3d4f6c6d9f2ed27155ae0486c2030edb80ffc1099"
-      }
+        "manifest.json": "a97c75903bbb38753b57d0fba3550784a88b7a9fc485703e27999b35448552cc",
+        "main.js": "bc3ea099ebadc172435477ddaacd24bd67870679979b3c8253e0ef3359b11248"
+      },
+      "path": "guipian"
+    },
+    {
+      "id": "guochanheiliao",
+      "name": "国产黑料",
+      "version": "1.0.416",
+      "description": "国产黑料：分类、搜索、详情选集与播放。自动探测最新地址，分类在线抓取补缺，播放去片头广告，支持时间／人气／评分排序。",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "12a5b9903a5c3c481c450ce2943e1bf780c1d8314882d5c9f9d3eb53389d4bcb",
+        "main.js": "26925d5a36e2a3a30890a5c9e5bf345d61236ca82d2bf55b698bcfd80f7607b3"
+      },
+      "path": "guochanheiliao"
+    },
+    {
+      "id": "guoguo",
+      "name": "果果短剧",
+      "version": "1.0.320",
+      "description": "短剧/电影/电视剧/动漫 · 多线路选集",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "71c625f431c14b247b1f397c3d1c31883c5ec41089ecabef1dbcd54c04b38f1a",
+        "main.js": "44513e8cd0319ca11e962b8de1b0ddc92c247458c6cb037a938ece610fd45891"
+      },
+      "path": "guoguo"
     },
     {
       "id": "hanime1",
       "name": "Hanime1",
-      "version": "1.0.1",
+      "version": "1.0.134",
       "description": "分类视频 · 在线搜索 · 多清晰度 · 日本 IP 无法访问",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/hanime1",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "d90efd95958760d8ab9d935a0f249e49f72625c8a475d5d584fa3a7028a54829",
-        "main.js": "f14bd4bffcfbc24cf259de527e7fb2e0da3aaaa86f75ae3eed0de5575a1a1dc1"
-      }
+        "manifest.json": "602d60d1ed155ca6835d17ba8d39666337cb5e8abc160334776f0fecce6d4cb3",
+        "main.js": "33d9ee8ec5c468a5c976161b0e7d86447d0d2ed9a1423e60f91fb2d134519026"
+      },
+      "path": "hanime1"
+    },
+    {
+      "id": "hanimetv",
+      "name": "Hanime.tv",
+      "version": "1.0.273",
+      "description": "Hanime.tv 里番：排行／熱門／最新與標籤分類、標籤／作者／排序篩選、搜尋、推薦與多畫質 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "fb43b55afe7a68235a201b1639e1522fc00f8b89fa9a29d2eb1bb7a749a8891a",
+        "main.js": "31b71db205aca98943e3799f565b9d9d7e662f6c11bf520a5114137095388255"
+      },
+      "path": "hanimetv"
     },
     {
       "id": "hanxiaoquan",
       "name": "韩小圈",
-      "version": "1.0.1",
+      "version": "1.0.283",
       "description": "韩剧 · 韩国电影 · 综艺动漫",
       "api": 1,
       "adult": false,
-      "repo": "guoapp-modules/hanxiaoquan",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "0e4df821ae106434135d9697fe6f6bf26e4cc4b0f8f51811250f2ef850bf5d62",
-        "main.js": "fb5237db127315994456dac11bd392867cf3d24beab2cfc17f1d0b6cc2be6f05"
-      }
+        "manifest.json": "5cd3fa3042405d3474b6588535bc079923ea84c529db254cc0757303d93d844b",
+        "main.js": "69d77e18a7f5dd7736cbb47c7cde334a903669404174ae599ba38d5bb4311ef2"
+      },
+      "path": "hanxiaoquan"
     },
     {
       "id": "heitao",
@@ -184,6 +672,36 @@
       }
     },
     {
+      "id": "hentaihaven",
+      "name": "HentaiHaven",
+      "version": "1.0.177",
+      "description": "HentaiHaven 裏番模組：最新／熱門目錄、排序篩選、搜尋與 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "a178224cc13a45aa2a0e1eb0a96f8d238717a2f831e18efb8da85f1968588448",
+        "main.js": "545d485fcea2bd650cbc71864fe656d9a8d5f682a32c87243eb9a5568eba8d60"
+      },
+      "path": "hentaihaven"
+    },
+    {
+      "id": "hgdju",
+      "name": "黃瓜短劇",
+      "version": "1.0.316",
+      "description": "原创 · AI短剧 · AI魔改 · AI漫剧 · 真人短剧",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "e8145e18aa59d0a1f846a74cbd0907ca2c9281e1acf56a8ff76d0312d0ca5713",
+        "main.js": "0acfcb85dd7846c832817278e407c95a00e9467409768a522f1c12311f2665e7"
+      },
+      "path": "hgdju"
+    },
+    {
       "id": "hongguonew2",
       "name": "红果短剧（连季）",
       "version": "1.0.2",
@@ -198,144 +716,424 @@
       }
     },
     {
-      "id": "hsck123",
-      "name": "黄色仓库·hsck123",
-      "version": "1.0.1",
-      "description": "黄色仓库 hsck123.com · 自动追踪镜像域名（记住的域名 + 页面镜像提示 + hsckN.u0u0.cc + hsckN.cctv38.com 号段探测 + 短域名 301 兜底）· 11 个分类（最新/国产新片/國產舊篇/无码中文字幕/有码中文字幕/日本无码/日本有码/骑兵破解/国产视频/欧美高清/动漫剧情）· 站内搜索（自动带 search2 token）· 详情页取正片 m3u8 直连 · 封面自动换成 CDN 域名（裸 IP 封面用播放目录的 vod.jpg 顶掉）",
+      "id": "hqporner",
+      "name": "HQPorner",
+      "version": "1.0.253",
+      "description": "HQPorner 成人視頻：最新／熱門榜與 64 個分類、搜尋、多畫質 MP4 播放",
       "api": 1,
       "adult": true,
-      "repo": "mnyyds/hsck123",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "a81b5d6327a9049492f33c531a265c455c11f571a27c6eb989d2b7b1d6c56876",
-        "main.js": "a521b225b3c860ca279bba583a57f272cd16472866d1b421775dc617ae7abfc3"
-      }
+        "manifest.json": "b3fd425cbf5cdaeb67b4dfca43c9537c2306f68b523257abbe156246ffdac010",
+        "main.js": "07f660fb3bb14f801b62794504e388b2f58b1bb104430c9a41fe827214d9a1ee"
+      },
+      "path": "hqporner"
+    },
+    {
+      "id": "hsck123",
+      "name": "黃色倉庫",
+      "version": "1.0.156",
+      "description": "國產／日本／歐美影片聚合 · 約 25 萬部片庫",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "65db1ec37418b51744262168475adb41a9ecaa1a3791b658188a480995917763",
+        "main.js": "6b427852d78d023ec1b7d3e1f6103bedbd8194d22fb5049a3348b022bc0178fa"
+      },
+      "path": "hsck123"
     },
     {
       "id": "huadu",
       "name": "花都影视",
-      "version": "1.0.4",
-      "description": "花都影视 · 分类视频 · 在线搜索",
+      "version": "1.0.440",
+      "description": "花都影视 · 分类视频 · 在线搜索 · 推荐与同番号版本",
       "api": 1,
       "adult": true,
-      "repo": "mnyyds/huadu",
-      "tag": "v1.0.4",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "55977ba3e2234a98ad4f9879f2ce757b1739983824a524d2f517ba860a45d5ab",
-        "main.js": "df46c4587ee2e67d96a359d24db1c2533ae2700e95e154a6b03709eacdbc21c4"
-      }
+        "manifest.json": "34f0f05053483bca5db423deb5bc5bc5f44ae01a986d29fee4860734cf3c04ed",
+        "main.js": "00ed2df11d092658278a89ea0f0d8c09712b7de0dd7ff825957f2bba26e2755e"
+      },
+      "path": "huadu"
     },
     {
       "id": "huangdou",
       "name": "黄豆",
-      "version": "1.0.0",
+      "version": "1.0.317",
       "description": "精选短剧",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/huangdou",
+      "repo": "zhao-zg/guoapp-modules",
       "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "d58c2a7f69b764ebfef265cdd3693a5fd96b261c3938ad6c040d233bd27605d1",
-        "main.js": "c1c0aa9d54e1825acfd4411b58e634d58e131a1f0a7266df6d52fce7324aac26"
-      }
+        "manifest.json": "653b986e9c201b585d381e8bf39d689252875201ed740f7ebcf419750a932ec4",
+        "main.js": "f7058df7f30d7245f1d07a3ca28006fa28bb5858238f0056d32e9d8e15c9c73c"
+      },
+      "path": "huangdou"
     },
     {
       "id": "huangguo-old",
       "name": "黄果旧版",
-      "version": "1.0.0",
+      "version": "1.0.396",
       "description": "旧 API 剧库",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/huangguo-old",
+      "repo": "zhao-zg/guoapp-modules",
       "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "4453792710e2a8d661de20cd6cf869ed31daba993b594e7e66784bc95b6c75ca",
-        "main.js": "7cb1e3431c6dcb2371627b761ae1de4da87478f2d6cc0cf86098c77d4a1d94f0"
-      }
+        "manifest.json": "01819490a099c5b22607df54c30e49bd6d0d5d69e3b5f65b0cbc4ceb912ae909",
+        "main.js": "6f7c7749de16000c43154046052b3fa280dde951b3bc68a2edf72ac92e5821bf"
+      },
+      "path": "huangguo-old"
     },
     {
       "id": "huangguo-video",
       "name": "黄果视频",
-      "version": "1.0.1",
+      "version": "1.0.311",
       "description": "视频剧集",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/huangguo-video",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "a08630adbd41b4856b251aa1f5588bbe5d8087147c823c75a70f176d5f8ab2d4",
-        "main.js": "317cc53266d1493b510e6d37cfd255a88e552224a469e0b96d41a8bfa21dc62e"
-      }
+        "manifest.json": "71cc30dd6fc4d943f7889798025d62fbe7033de7003b618dfed933a5c3c5005e",
+        "main.js": "2b9ccca45d877db5de1022cec3fdcb116c6d0dbbd5644ed73db95839056a3134"
+      },
+      "path": "huangguo-video"
     },
     {
       "id": "huangguoai",
       "name": "黄果 AI",
-      "version": "1.0.2",
+      "version": "1.0.309",
       "description": "AI 短剧",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/huangguoai",
-      "tag": "v1.0.2",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "a73abca26459c57fc6221b0285b6552240a7e6a24d409d07a0174ded325fb44f",
-        "main.js": "7ed6ee4cfe44126eb7fa7a4be7fcb50f0ed62f7e8033db8b239ddcc5674830ac"
-      }
+        "manifest.json": "43e7e94d1ebd571c83c20a1a6dbe38648afaee999cd57bd6a64a1ac3a226fc77",
+        "main.js": "81c837aa9daca8e33d0a1509feec6d7c4a77603ebce5d3ddcd1c8d90e0841539"
+      },
+      "path": "huangguoai"
+    },
+    {
+      "id": "huanghuo",
+      "name": "黄火短劇",
+      "version": "1.0.323",
+      "description": "黄火短劇：AI 成人短劇／漫劇／成人視頻，分類、搜尋與 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "2a2eb3a0f104a5a0b2b567e7423eda6766f4398c2ff3f78c6ee4f514b16e8842",
+        "main.js": "b9f413ff1a24569c8e33c15aef0872d70da66c8aa7d9d5751db0c505054f95a8"
+      },
+      "path": "huanghuo"
     },
     {
       "id": "huangju",
       "name": "剧果",
-      "version": "1.0.1",
+      "version": "1.0.312",
       "description": "热门 · 最新 · 分类短剧",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/huangju",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "6a0b6e6a0876be2585a3f165d16b38209794029fa799482e283d7650117c36bf",
-        "main.js": "33dd8316c42f3e0fb34b189c50a6414e983a4b7b4cbe05bbbc8f24d20d6bff5b"
-      }
+        "manifest.json": "b91a97960fdeb5e489c7558948097043b6a991ce86260947f4c745ff6be2f29c",
+        "main.js": "f18ca57713a43dfb0a46d6c518c3f37c3c777eeb8a1da14ac47be7839d534e07"
+      },
+      "path": "huangju"
+    },
+    {
+      "id": "huangtao",
+      "name": "黄桃短剧",
+      "version": "1.0.404",
+      "description": "黄桃短剧：自动发现最新可用线路（发布页 + 跳板子域），6 分类分页，搜索，POST playback 取 HLS",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "8a7b8147e6bbea42992aca6f924155c6614426d9f051323a91265ea9487e0f94",
+        "main.js": "4b94b6ba438adb288d5f7e85bd2b8fd1069ce5ec88c29083ea23857b61e232fe"
+      },
+      "path": "huangtao"
+    },
+    {
+      "id": "idj-6789ysw",
+      "name": "6789影视",
+      "version": "1.0.463",
+      "description": "6789影视（www.6789ysw.com）。分类与原 py 1:1 写死 5 个：电视剧(2)、电影(1)、综艺(3)、动漫(4)、短剧(5)。HTML 正则解析列表/详情/搜索，详情按 h3 线路名分组（过滤网盘与合集项，照搬原 py），播放页 player_aaaa 等多路现取 m3u8 直链、主列表预解析到子列表。适配：filters()（排序＋地区＋类型＋年份，走 /show/ 结构）、详情 drama.cast/actors（主演栏站内连结，slug 即演员名）、badges（卡片 pic-text 如“更新至10集”）、tags（面包屑子类型）、集数纯数字、封面全竖图 coverAspect portrait。由内置 py 蜘蛛改写。1.0.459：多线路集数去重（同一集只列一次、其余线路作备用播放地址）、resolveMedia 逐条线路试播并验证播放列表。1.0.463：站方缺海報時回空封面（app 顯示預設圖），唔再將首頁 URL 當封面。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "e45b8934972bd615ba3815c8a658fa66359063dacc6721f41288ea2a072c5df3",
+        "main.js": "53c9895afe1fa3e3d71836f01d1b7ffebfb52bcf9c562736a8d42deb6ca859a2"
+      },
+      "path": "idj-6789ysw"
+    },
+    {
+      "id": "idj-anet88",
+      "name": "咕咚影院",
+      "version": "1.0.464",
+      "description": "咕咚影院（anet88.com）。6 个分类（电影/电视剧/综艺/动漫/短剧/预告），HTML 列表/详情/搜索解析，播放页提取 m3u8/mp4 直链播放。筛选（排序/类型/剧情/地区/年份/语言/字母）、详情演员 cast、卡片徽标（清晰度/完结/评分）与标签、集数纯数字。由内置 py 蜘蛛改写。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "e9a10bca8f85530580e0b4646a0d1a02de36ef13703f83fb38a0b2694a970054",
+        "main.js": "a5d8480575e55032f9c15cbabd4ba327ff27e8e4ae3bc2ccfb5c9284885fa448"
+      },
+      "path": "idj-anet88"
+    },
+    {
+      "id": "idj-feikuai",
+      "name": "飞快TV",
+      "version": "1.0.461",
+      "description": "飞快TV（feikuai.in）。分类与原 py 1:1：写死电影/剧集/综艺/动漫 4 个分类，HTML 正则解析列表/详情/搜索，播放页按原 py 多路顺序现取 m3u8/mp4 直链。1.0.450：加筛选（类型/剧情/地区/语言/年份/字母/排序）、详情演员 cast、备注 badges（HD/中字/完结等）、集名归一化为纯数字。1.0.461：修集数——多线路同集去重（冬至 180→36 集），电影单集合并为一集“正片”。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "3d45d8c7689cf5f58ee7073251946772aaa2025b22b183831d41d8b650acd702",
+        "main.js": "44973aa738d9f2bfd950163aafcc81e16db0c47dce5cbeaa158c793859c11156"
+      },
+      "path": "idj-feikuai"
+    },
+    {
+      "id": "idj-ffv1",
+      "name": "星空影院",
+      "version": "1.0.465",
+      "description": "星空影院（www.ffv1.com）。分类与原 py 1:1：电视剧、电影、综艺、动漫。HTML 正则解析列表/详情/搜索，播放页现取 m3u8/mp4 直链。由内置 py 蜘蛛改写。1.0.451：加类别筛选 filters（各分类子分类路径段）、详情演员 cast、集数纯数字标题、封面 portrait。1.0.460：修详情多线路集数重复——同一集在各线路各出现一次导致总集数虚增（如 55 集变 220 集），现按集数标题去重只保留首次出现的线路。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "6994e6f8bfc19eaf4fcd2c4e3cbce2b4bc6b8be2af47baeca6dba82ab82b956e",
+        "main.js": "f8e315b04bf359e608cea423b175634c106943bbd799066ed1147096ccdcb2d9"
+      },
+      "path": "idj-ffv1"
+    },
+    {
+      "id": "idj-yaguo",
+      "name": "芽果",
+      "version": "1.0.458",
+      "description": "芽果短剧（app.whjzjx.cn 接口站，设备号登录换令牌）。分类与原 py 一致（接口 classes 解析、兜底剧场/榜单），详情集数自带 mp4 直链播放。由内置 py 蜘蛛改写。适配：5 个顶层分类（剧场/新剧/热播剧/星选好剧/排行榜）、剧场类型筛选（filters）、竖版封面（coverAspect portrait）、详情简介/标签/徽标、集数纯数字。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "6d813e5cb2a4fefe63f579d834077da28f9aeed3b0e38677ab275d06cde7e0aa",
+        "main.js": "64098156137936c7b0a744637da88fb2ee2d4ad67a877f90d5e715f38c017b8c"
+      },
+      "path": "idj-yaguo"
     },
     {
       "id": "ikanbot",
       "name": "爱看机器人",
-      "version": "1.0.5",
+      "version": "1.0.247",
       "description": "爱看机器人（ikanbot）——全网聚合搜索式影视源，多线路可切换",
       "api": 1,
       "adult": false,
-      "repo": "guoapp-modules/ikanbot",
-      "tag": "v1.0.5",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "ee4cc7ed52548bbfebaf8bb85871776ce665a645c7dedef1d0c93af01667bdaa",
-        "main.js": "9d886e67b1e36ed0911b9b701292fe578d6de505fe2f0e4ac8bd6d5abc950767"
-      }
+        "manifest.json": "b368cb95061a6be206cf3924292b62f57837236bdbc07d7be3b36dfd90252193",
+        "main.js": "580285088890a65f43844038288a5ab5c6528357d3c418ed92f8b7f283ed67dc"
+      },
+      "path": "ikanbot"
+    },
+    {
+      "id": "ixxx",
+      "name": "iXXX",
+      "version": "1.0.219",
+      "description": "iXXX 綜合成人影片搜尋：排行榜／分類瀏覽、排序／畫質／時長／日期篩選、搜尋建議，常見來源原生播放、其他來源網頁播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "86d1d4b7c60efcff137f4fd75bd9defd5048af55384f75b7a5f092d88a468950",
+        "main.js": "27b1827723e50d4b3a684f2753f25a2e9ce26c8766324be3e69a3fcc29ddcb9c"
+      },
+      "path": "ixxx"
     },
     {
       "id": "jable",
       "name": "Jable",
-      "version": "1.2.2",
+      "version": "1.2.12",
       "description": "Jable.tv · 最近更新/热门/新片/标签 · 搜索 · HLS · 作者 TNJKL",
       "api": 1,
       "adult": true,
-      "repo": "mnyyds/jable",
-      "tag": "v1.2.2",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "11e46e2333d1d2ab9c461ef6dafb0fddba2e2b7a93666f278696943e7320d7f5",
-        "main.js": "8217927bde03a3ff06dbf62f5d9e3e9cc6a2a46c967105e5e266442847c93262"
-      }
+        "manifest.json": "d3c2abb17a365a43bf8d5d1ef1e0fe1ef77fb5a9f60c093eba2e76ce08e3a692",
+        "main.js": "adfdab57c49f1f1d24d1463fe8812d268e6fcad8aab6b0f01f4c65829c4fef61"
+      },
+      "path": "jable"
     },
     {
       "id": "jinguoduanju",
       "name": "禁果短剧",
-      "version": "1.0.1",
+      "version": "1.0.313",
       "description": "推荐 · 分类短剧 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/jinguoduanju",
-      "tag": "v1.0.1",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "328426a570addcdd803962eee4edc9e4595ce9459807a2da8a50bfc04d675666",
-        "main.js": "fd8076de2f7ea6d0738ef30a2f4005e0786bb248c14285fccc8c5d68f3198371"
-      }
+        "manifest.json": "2700e7a19f6eb63eaf959f89a42d36d119704a2fbf692615f2c566c0492770e7",
+        "main.js": "634ebdfaf354d890850d1c16023df06d76e1adb6cebbaa9899e2d7933a113f21"
+      },
+      "path": "jinguoduanju"
+    },
+    {
+      "id": "jinying",
+      "name": "金鹰资源",
+      "version": "1.0.2",
+      "description": "金鹰资源：MacCMS 采集接口，12 万条片库，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "13452f4ad02689ba7e76166005df391c779bea785b754f0bbdaf4ca97147a8e0",
+        "main.js": "965904403fa4153b9ad0d27d4b39f94419c09de39aa01944b52b8d9dcabff19a"
+      },
+      "path": "jinying"
+    },
+    {
+      "id": "jmcomic",
+      "name": "禁漫天堂",
+      "version": "1.0.376",
+      "description": "禁漫天堂（18comic.vip）漫畫模組：分類瀏覽、每周連載、搜尋、章節閱讀、會員收藏同步（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "2cf19c3d0a8960c492366db06f105dbe6c370b01df558cc0d26a3b21e747c7b7",
+        "main.js": "bf1b50f7a710101f1143d284696d98095627d2557df0df3f2f05e1d6d0424b13"
+      },
+      "path": "jmcomic"
+    },
+    {
+      "id": "kafeizhibo",
+      "name": "咖啡體育",
+      "version": "1.0.344",
+      "description": "咖啡體育：體育賽事直播＋錄像回放（足球／籃球／NBA），直播與錄像都是一條信號一條線路（原聲在前），錄像含 NBA 分類（轉自小多倉庫版）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ad169292f172ec87cc0a4c78f38d84abc0484e47a9097fd2185bf1465dfffdcd",
+        "main.js": "ad227a286abf1abb21eb065ec0d8cb17bb79242b74568fbfe52afb76276bfc1a"
+      },
+      "path": "kafeizhibo"
+    },
+    {
+      "id": "kkys",
+      "name": "KKYS",
+      "version": "1.0.282",
+      "description": "kkys20.com 可可影視模組：電影、連續劇、動漫、綜藝紀錄、短劇，含篩選、搜尋與多線路可選播放解析",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "31f677480d2dea00574a31cd070020d4619145eb9b727266a7c6ebe068555afb",
+        "main.js": "eab3c6e713ba7afe9a993ac9c5a7005106eb2d4511a41fb8c1e098cc2d884a25"
+      },
+      "path": "kkys"
+    },
+    {
+      "id": "komikindo",
+      "name": "Komikindo",
+      "version": "1.0.185",
+      "description": "Komikindo（印尼語）成人漫畫模組：最近更新／熱門／最新上架及 Manhwa／Manga／Mature 等題材分類、搜尋與建議、章節閱讀（圖片需 Referer，已處理；需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "292a9d2e12849a2dda541e7bf6ba275a356d722721d4a7e42785e0cba683e336",
+        "main.js": "40f84e3d77fdacd1d06155fc376dfec40c02103828c26c8a529c920778c4485f"
+      },
+      "path": "komikindo"
+    },
+    {
+      "id": "koreanbj",
+      "name": "KoreanBJ录播",
+      "version": "1.0.300",
+      "description": "KoreanBJ 韓國主播錄播：熱門／最新、排序篩選、搜尋、推薦與原生播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "a96650d6f4334bad3b98918ad71f4f0b2d4d023d4166ac7786f4b61e51ebf0bc",
+        "main.js": "2a6e69996ca62a63dc35f5f9fb880939595e0fdc117c2d9e0d714ceb3d1cc898"
+      },
+      "path": "koreanbj"
+    },
+    {
+      "id": "libvio",
+      "name": "LIBVIO",
+      "version": "1.0.297",
+      "description": "libvio.lat 影视站适配，含分类、筛选、搜索与播放解析",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "c6bb9fc944e7996e870b3c80823936b2e4e081923b807ee90f0fb52edc394b0c",
+        "main.js": "f9c305b6f92430a8ac9b4055d5e7a40ebb65292b522ea09f95397f8b3d236657"
+      },
+      "path": "libvio"
+    },
+    {
+      "id": "lizhi",
+      "name": "荔枝短劇",
+      "version": "1.0.335",
+      "description": "荔枝短劇：全部/熱門/熱播周榜及都市、古裝、玄幻等 18 分類，含搜尋與簽名 HLS 播放（轉自上游 i短剧插件；站方封面為加密圖，app 下載時自動解密）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "4e19ac10762961e9b404108d3d4409a433add4ec1cdf2899cc8bc69d5260fbdb",
+        "main.js": "2baa9292a43d9b493cfa22adcc8c1d35768dd3ab518ad3f34baa05397c9fd568"
+      },
+      "path": "lizhi"
+    },
+    {
+      "id": "lvguo",
+      "name": "绿果短剧",
+      "version": "1.0.398",
+      "description": "绿果短剧：7 分类、筛选排序、热播/新剧榜、搜索建议、推荐流、详情元数据补全与 CDN 直连播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "23778fd0a24923fd2396ffe3cc2342b7f126450b8e35ad1963906b6e1a990e85",
+        "main.js": "d87767768d6202c5b25b773c47b84f09e0b8b1eb2e1000b51f07a423db6001cb"
+      },
+      "path": "lvguo"
     },
     {
       "id": "lvguo-duanju",
@@ -352,32 +1150,619 @@
       }
     },
     {
-      "id": "missav",
-      "name": "MissAV",
-      "version": "1.0.7",
-      "description": "分类视频 · 在线搜索 · 播放镜像优化",
+      "id": "madou",
+      "name": "麻豆社",
+      "version": "1.0.155",
+      "description": "國產劇情片聚合 · 麻豆傳媒等製片廠分類",
       "api": 1,
       "adult": true,
-      "repo": "mnyyds/missav",
-      "tag": "v1.0.7",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "bceb8ef23807f9935805f4eb75a7179b6a6e0c7421a0e44562d07e88a93428f3",
-        "main.js": "3cba8204b85f0ecff86563211beafa09ccd9d6024a4547aef8155a8d771466f4"
-      }
+        "manifest.json": "cd78ec5ed133af8fe88edd87db9918b6a0b23d2a6a00cc0a820bbdb9502f77c8",
+        "main.js": "4a9e50f4c8594b97d3e0a7e1dd73ad47d83995d5b09be9fd47688e9af00306f2"
+      },
+      "path": "madou"
+    },
+    {
+      "id": "manga18fx",
+      "name": "Manga18fx",
+      "version": "1.0.188",
+      "description": "Manga18fx 英文成人韓漫模組：最新更新／熱門／韓漫 Raw 及 29 個類型分類瀏覽、搜尋、章節閱讀（免登入；需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "cefdba70f361522805555699033a05e0c2af7e249ed9267bf16333ff5c45e7c9",
+        "main.js": "24047ff8864709c1faef172f3d35cc5c2dd9aea9959aa84d775112fbb927681a"
+      },
+      "path": "manga18fx"
+    },
+    {
+      "id": "mangabz",
+      "name": "MangaBz",
+      "version": "1.0.431",
+      "description": "MangaBz（mangabz.com）：繁體日漫／題材分類、搜尋、章節列表與漫畫閱讀（章節圖片經 chapterimage.ashx 簽名取回，圖片需帶章節頁 Referer）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "9fe5449ba7e22d048fd2f192bbcd9f27f3c61151df0843d098211d7fb9d92cec",
+        "main.js": "76d91b52aa007cc3ffa32d47755088b3c04201ac8bcf7a9319597916ad9b2d55"
+      },
+      "path": "mangabz"
+    },
+    {
+      "id": "mangacopy",
+      "name": "拷貝漫畫",
+      "version": "1.0.385",
+      "description": "拷貝漫畫（mangacopy）漫畫模組：分類篩選、排行榜、推薦、搜尋聯想、多組章節閱讀與畫質／線路切換",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "3e4b7ee14d4131c04bf31873081a4cd9cec4822ae3a9b871fd809f1ed6c1c6fb",
+        "main.js": "e0b92f5bf98189f3ec64361125aaca4935bfd3b83670fcd77b48938c3c95cc4f"
+      },
+      "path": "mangacopy"
+    },
+    {
+      "id": "mangadex",
+      "name": "MangaDex",
+      "version": "1.0.397",
+      "description": "MangaDex（mangadex.org）漫畫模組：官方公開 API，分類瀏覽、搜尋、章節閱讀（僅全齡／輕度分級，中英文章節；需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "4a72d7a3f215e091220febc0911760b74d14d3f6805d0e1f1ba0fe4214eeb534",
+        "main.js": "5ebe361ff675aabb98bbbe7b06107aad19ef21b55a9936f6f4686be6421c42de"
+      },
+      "path": "mangadex"
+    },
+    {
+      "id": "manhuagui",
+      "name": "漫畫櫃",
+      "version": "1.0.161",
+      "description": "漫畫櫃（manhuagui.com）漫畫模組：分類瀏覽、搜尋、章節閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "8ed52574667dbe473379b33616983b93a7f832ab624f4063be11922f1fa3e6c4",
+        "main.js": "264c94ae19f40a625578dfb6b9944857d5e93cf5f23e3d35633a3f1524b8e84d"
+      },
+      "path": "manhuagui"
+    },
+    {
+      "id": "manhuaren",
+      "name": "漫畫人",
+      "version": "1.0.439",
+      "description": "漫畫人（www.manhuaren.com）：全部／原創／日韓／熱血／冒險等 29 個分類、搜尋、章節列表與漫畫閱讀；章節圖片一次取齊，唔使逐頁等",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "1684815f525984f62e0688d607537fde0a31944bce3d76884a52fbc615e1c5e2",
+        "main.js": "fe720948528e7eaab210e4162966cd2826cc30845c55dad36d6dc5c7e2a1e224"
+      },
+      "path": "manhuaren"
+    },
+    {
+      "id": "mdzy",
+      "name": "魔都资源",
+      "version": "1.0.2",
+      "description": "魔都资源：MacCMS 采集接口，独立 modum3u8 线路，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "07463ea2787ef3261fde0d87af0881c2aa89e6ce6400410f8faaece97d2400a1",
+        "main.js": "0798368135c3ecce045471606995c9e32f606042c5a7214928876ac749492cef"
+      },
+      "path": "mdzy"
+    },
+    {
+      "id": "mengying",
+      "name": "夢影資源社",
+      "version": "1.0.435",
+      "description": "成人AI短劇 · 在线搜索（仅成人AI短剧分类）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "f6186af46e00fec23b1c47d27650d31f12de18aef5f326b3c9cb579113be4afe",
+        "main.js": "d1dad10dd4a1ffb60c8dc4a0f4f3dc513b918c45c1fadab0797f6e62ebb2fb6a"
+      },
+      "path": "mengying"
+    },
+    {
+      "id": "mg",
+      "name": "MG资源",
+      "version": "1.0.2",
+      "description": "MG资源：MacCMS 采集接口，m3u8 线路，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "90386771d816a136645b17501243615d77df1fe8e6d53afd07fdf26aafb5598c",
+        "main.js": "86c0d5b8b5f03db04b346e4f820f8e05bc6013091032d967b5bf5f548bb7a5b9"
+      },
+      "path": "mg"
+    },
+    {
+      "id": "missav",
+      "name": "MissAV",
+      "version": "1.0.445",
+      "description": "分类视频 · 在线搜索 · 账号收藏同步",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "cb74114f3e8ef4533dab82f7c8e2451f4a3fc5f02fcf9dde20dfb63fcce3ddbb",
+        "main.js": "06a8888344dbae2993aa7e8328a4e4442198ac660db47d742c33ac83ef4482b5"
+      },
+      "path": "missav"
+    },
+    {
+      "id": "mutefun",
+      "name": "MuteFun動漫",
+      "version": "1.0.424",
+      "description": "MuteFun動漫（www.mutedm.com / www.2kdm.com）：日漫／美漫／特攝／日劇／今日更新／新片上線／週期表分類、詳情選集、首選線路 MP4/HLS 直連播放",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "3ea69fc6c3738f68d5d094478f7f6c87bcb3f6b86458df7f76b4899400d2fa88",
+        "main.js": "bebcf9d1607d9f79dc780681c011b2277472138351d41c6ebe9222693ec310ed"
+      },
+      "path": "mutefun"
+    },
+    {
+      "id": "mycomic",
+      "name": "MyComic",
+      "version": "1.0.290",
+      "description": "MyComic（mycomic.com）漫畫模組：分類瀏覽、搜尋、章節閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "0cf1507febd5d11ae031f38fff18e11d7f8b21f7fb304e23280741e7de57e653",
+        "main.js": "ca2b43d95d20817a02ee000e21438e2c64ec0cdefd3d82b273708d410b458a51"
+      },
+      "path": "mycomic"
+    },
+    {
+      "id": "nhentai",
+      "name": "nhentai",
+      "version": "1.0.166",
+      "description": "nhentai 同人誌模組：官方 API v2，最新／熱門分類、標籤語法搜尋、語言過濾、整本閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "06713d39651a4944527e95c813f682febc5d796d87951356802a9cbd8cf900d9",
+        "main.js": "71adf8198f58bb29e842b580845f8493bed81479f7e7b4370dd4ff95bf6c539d"
+      },
+      "path": "nhentai"
+    },
+    {
+      "id": "nudecosplay",
+      "name": "NudeCosplay",
+      "version": "1.0.205",
+      "description": "NudeCosplay Cosplay 寫真圖集模組：總熱門／本月熱門／本週熱門／最新、分級與排序篩選、標籤搜尋與建議、整套寫真閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "870ad21dddee01bc690760c02d11a5cca891d2817cc0b5b354ae66cb8b99b65f",
+        "main.js": "8e761af17d177f229f3f1763ff68fd0735b38c3f957b54a05d765ff257429d23"
+      },
+      "path": "nudecosplay"
+    },
+    {
+      "id": "nunuyy",
+      "name": "努努影院",
+      "version": "1.0.425",
+      "description": "努努影院（nnyy.in）：電影／電視劇／綜藝／動漫分類、類型／地區／年代／排序篩選、導演／主演、關鍵字搜尋、多線路 HLS 高清直連播放",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "28d550404331b9fd6213315c667384a18f54e5eb3bb87f714ce8096c516063e0",
+        "main.js": "6eace04e55d437980698b5c4ce7ff6641485bf70d8c371bcd12ab46f2ab45a34"
+      },
+      "path": "nunuyy"
+    },
+    {
+      "id": "nuomi",
+      "name": "糯米短剧",
+      "version": "1.0.321",
+      "description": "短剧 · 热播/新剧/VIP/题材标签分类",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "559c3c2f4322e6d4db2079bc815ba14d1c15348b471ceae8523c67f10287501c",
+        "main.js": "e8fd0f06b96621e56ab5cc6161fefee8f95fb49844bbc10573294cc3d2b9e1e6"
+      },
+      "path": "nuomi"
+    },
+    {
+      "id": "nyku",
+      "name": "女優庫",
+      "version": "1.0.261",
+      "description": "32 萬部影片庫 · 女優／標籤索引 · 有碼／無碼／4K 分類",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "4f4b346acd41dbc93507e38d8e02a089ff287ffad241970ca5d194bb79b15bdd",
+        "main.js": "588c6a957d2c7167da75bf9bbae5377f20e28aba58b9a9f06a2fa681fc126ea4"
+      },
+      "path": "nyku"
+    },
+    {
+      "id": "okxxx",
+      "name": "OKXXX",
+      "version": "1.0.393",
+      "description": "OKXXX（ok.xxx）：最新／熱門／飆升影片分類、搜尋、推薦與多畫質 MP4 播放（720p / 480p / 360p）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "645b800d0e27bc235552eaf3934aea5651238d8cde0b495b6e748e761715eeb0",
+        "main.js": "2d174ca0b12b2a596a39ede352ae90df3945d0654d3ce316eee1d6013c3b33f8"
+      },
+      "path": "okxxx"
+    },
+    {
+      "id": "pixibb",
+      "name": "PixiBB",
+      "version": "1.0.206",
+      "description": "PixiBB Cosplay 與寫真圖集模組：推薦／最新／Cosplay／Sexy Girls 分類、分類與 AI 篩選、角色搜尋、整套圖集閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "1fa1bbc0ede9df8536fa75384a70087d86cfddc4df1ec5f1475c2f122c3dca19",
+        "main.js": "260b62c2baadb2a52c9c8cf898ba8681d6c6f1dbcb27f3dce718fac354cc632e"
+      },
+      "path": "pixibb"
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "version": "1.0.286",
+      "description": "连接你的 Plex 帐号（在本应用的模块页登录后使用，含好友分享的服务器）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "4bb39a840f182526fa6e1b80dc8414ffae1ca3ba6e074cdfb2302b4b69bac03d",
+        "main.js": "fd667b6effe71d8600b1f26734065df53097c7821d9601101347b10c9e463b92"
+      },
+      "path": "plex"
+    },
+    {
+      "id": "popkontv",
+      "name": "PopkonTV录播",
+      "version": "1.0.207",
+      "description": "PopkonTV 韓國主播錄播：推薦／最新／熱門、排序篩選、標籤搜尋、推薦與 MP4 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "2d9f7423823f9b972b36750e29e0ef3aa503c98f5d321606a72623de8d8183e3",
+        "main.js": "3d380832ce73b8f8a2632a61df4b424dbed58fba3bdf08f43440da783adf52be"
+      },
+      "path": "popkontv"
+    },
+    {
+      "id": "porn91",
+      "name": "91Porn",
+      "version": "1.0.372",
+      "description": "91Porn 模組：分類瀏覽、搜尋、MP4 播放（近 7 日影片需登入站點）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "6a37021b0bd788d9f76a52ebc30328bf2b9e84579d8d0dae4320374f0b78b5d7",
+        "main.js": "71893ebd5538a8d82a454be3d9eb1296923dc73a6ade00728a4cbf0b777bee66"
+      },
+      "path": "porn91"
+    },
+    {
+      "id": "pornhub",
+      "name": "Pornhub",
+      "version": "1.0.248",
+      "description": "Pornhub 成人視頻：熱門／最新／最多觀看／好評與主要分類、搜尋排序、HLS 多畫質播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "608337f77149275be7ebd9edff52e986e165983033c52d4d76be90db29e423a5",
+        "main.js": "d117a64373b28834a281b0653254ed5a928a4efbdda8af89c8f4e3002215a6ee"
+      },
+      "path": "pornhub"
+    },
+    {
+      "id": "pornpics",
+      "name": "PornPics",
+      "version": "1.0.203",
+      "description": "PornPics 寫真圖集模組：評分榜／熱門／分類（171 類動態清單）、搜尋與建議、整套原圖閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "4f2b90d90a5dd6b01a7cb121c51767f5af55a7c36700029ca6561ea956d3763f",
+        "main.js": "d7d9e0050ccd59851eb2574d657456adacfd4f7cc0d800305e3b06f9c18230ef"
+      },
+      "path": "pornpics"
+    },
+    {
+      "id": "ppp",
+      "name": "PPP 亞洲素人",
+      "version": "1.0.390",
+      "description": "PPP 亞洲素人（ppp.porn）：流出／台灣／香港／韓國／日本／素人自拍分類、搜尋、推薦與 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "f52e5dcb6086fcb8e965e48decda876b085d79af1cd5ebff8cb6fa37b4009e29",
+        "main.js": "f99f5f87e1de5493ca96ce09a3e26dbe231654f2a0821a4f822f85929bfb9d09"
+      },
+      "path": "ppp"
+    },
+    {
+      "id": "ptwxz",
+      "name": "飄天文學",
+      "version": "1.0.421",
+      "description": "飄天文學（piaotia.com / ptwxz.com）小說模組：十大分類、全本專區、篩選排序、八大排行榜、搜尋與聯想、推薦書流、作者跳轉、書架登入同步與正文閱讀",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ac61c1bb5b1cc350f36024c01baea36151b30b7ba9bb54fb1a51e0d40b8aa046",
+        "main.js": "fec499f06805bc90c93911cc7ab86ecc1b3b4c2b8e9b0d0c12420f945c46efa0"
+      },
+      "path": "ptwxz"
+    },
+    {
+      "id": "qipao-tiangou",
+      "name": "气泡TV·闪电秒播",
+      "version": "1.0.399",
+      "description": "气泡TV（qipaotv）— 闪电秒播线路，三域名自动切换，支持分类浏览、搜索建议、推荐流、封面与详情元数据补全、多线路分集播放。",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "a1dec7d5e13428ff5b09a69606b99ad0c780e574bd57e3507e0a36078c649df3",
+        "main.js": "a8f365d9fb0b3b732d3d1946a536efad10ea3dd3574d296dd21eff6fa2703f02"
+      },
+      "path": "qipao-tiangou"
+    },
+    {
+      "id": "qishui",
+      "name": "汽水短劇",
+      "version": "1.0.337",
+      "description": "汽水短劇：AI 短劇／漫劇／換臉／魔改／真人短劇，訪客會話 HLS 播放（封面為站方加密圖，可能顯示佔位圖）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "6d9b50e2abfd0d508b82456adfc9b0ea8d112be7e094266932a641d7f5d9db58",
+        "main.js": "801e227d895756eaa4a38d6d5a97ae028704eedcac5d295a76e2fb3a7a361fb6"
+      },
+      "path": "qishui"
+    },
+    {
+      "id": "redtube",
+      "name": "RedTube",
+      "version": "1.0.252",
+      "description": "RedTube 綜合成人視頻：熱門／最新／排行與全站分類、搜尋篩選、HLS + MP4 多畫質播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "b9339784b83ddf1e9214ffaa2beed3c0a2cdedb277865d988f8fc3579e625819",
+        "main.js": "604580be5872e12d93e7f7a9a01594e533eb925e91a8f5831b974af632500da4"
+      },
+      "path": "redtube"
+    },
+    {
+      "id": "rouvideo",
+      "name": "肉视频",
+      "version": "1.0.208",
+      "description": "肉视频成人影片庫：推薦／最新與自拍流出、國產AV、探花、日本、麻豆傳媒、OnlyFans 分類、排序篩選、搜尋與 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "29eea5bbb70edcd745d19e57826556a0e86aba11bae366bdc5663c16fcfb2527",
+        "main.js": "7a257f865ef112925fec92b29a0b537ab88742c963f3c5ae4d659df1e6e30e2d"
+      },
+      "path": "rouvideo"
+    },
+    {
+      "id": "ruyi",
+      "name": "如意资源",
+      "version": "1.0.433",
+      "description": "影视站源：电影、连续剧、综艺、动漫与短剧分类浏览、搜索与在线播放（接口版本1）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "dad5cab2493a25480c0484f55b0bfc2e9e5ca4f2bc931734a151de61dadac9d7",
+        "main.js": "5b9a7cea5e1a129789d0f671625be464f81fb3182d686241f089f01bb8b2237d"
+      },
+      "path": "ruyi"
+    },
+    {
+      "id": "sehuatang",
+      "name": "98堂 (色花堂)",
+      "version": "1.0.466",
+      "description": "98堂（sehuatang.org）在线视频区：中文字幕、国产自拍、日韩无码/有码、欧美、动漫、三级在线播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "2ba98e9777c426a37ff8bde97a39b4cd2516caa4096fef054f1ff84020100466",
+        "main.js": "23fb4cb68dc04a07a776dc65d9862280b932a3e0977a9a457ab85c501d79ae5e"
+      },
+      "path": "sehuatang"
+    },
+    {
+      "id": "selive",
+      "name": "色live",
+      "version": "1.0.113",
+      "description": "130 個直播平台聚合 · 房間即時列表 · 直接播 FLV 直播流",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "fe251222e8ad29d3d89cbbc274b11d7883de0f38c759968b03ee8839038bbf2a",
+        "main.js": "bead7f2c061cdf455640aa4c0d4e286cd55e778a7d63972fa948896751fc00da"
+      },
+      "path": "selive"
+    },
+    {
+      "id": "shenye",
+      "name": "深夜短劇",
+      "version": "1.0.330",
+      "description": "深夜短劇：AI成人短劇、AI成人漫劇，含搜尋與加密 HLS 播放（轉自上游 i短剧插件）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "4c310428d6301e8c903b35a9ec57e3783530f3d20d2a7853903df95a41c584ae",
+        "main.js": "1652a95dc965c09f386acc3643022abe67d5a5f1c5b5ce24a42199ab0072b0ff"
+      },
+      "path": "shenye"
+    },
+    {
+      "id": "sooplive",
+      "name": "SOOP",
+      "version": "1.0.280",
+      "description": "SOOP 韓國性感舞蹈與比基尼直播：性感直播／性感舞蹈／比基尼分類、最多觀看／最新排序、主播搜尋與 HLS 直播播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "c1896378cc6fe4cb0494b60f4f614d77f473033e6abe89d2fb61ff8ed6735431",
+        "main.js": "b7af8aa5b5f45a47f0506a24259ff7ad82cd4ba3d1aa21e71ead1e0c1241d29a"
+      },
+      "path": "sooplive"
+    },
+    {
+      "id": "sooprec",
+      "name": "SOOP录播",
+      "version": "1.0.281",
+      "description": "SOOP 韓國主播錄播：性感舞蹈／比基尼／內衣、排序與時間篩選、搜尋、推薦與 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "fb675701976487755e5d6bbba4130e22e07c205a3361ade1c7b1e605a50d4cc4",
+        "main.js": "9b2270fcaf809dc6e4dc8c334f5c620a05cfb29c8b9f90c7fd0b8cd0ac984b31"
+      },
+      "path": "sooprec"
     },
     {
       "id": "sorani",
       "name": "青空",
-      "version": "1.0.2",
+      "version": "1.0.264",
       "description": "番剧 · 剧场动画 · 特摄",
       "api": 1,
       "adult": false,
-      "repo": "guoapp-modules/sorani",
-      "tag": "v1.0.2",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "819479010feb90051c5b1904113c1eb538c242653e0ad2d9e12f975d48f7cdce",
-        "main.js": "bf3ec8646db2b1d8c3bc9cc1ac774dc530018401a6d60b979b6c92219c79cb50"
-      }
+        "manifest.json": "d7ce13e6ec95901ee7b43319682efa09a3df029fef163ae1e7ad5f47c6f8171f",
+        "main.js": "3e7ee35d2fe637f3724de0272ecc7b14f6dd9da375b2c934cd67f9fe8743ce95"
+      },
+      "path": "sorani"
+    },
+    {
+      "id": "spankbang",
+      "name": "SpankBang",
+      "version": "1.0.178",
+      "description": "SpankBang 成人影片模組：推薦／標籤分類、搜尋、多畫質 MP4 播放（站點驗證經瀏覽器自愈）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "4e76ecdfe5b92ba8f0b5dfde7275d5b5d726d5b4474992ef237872cdd13a3688",
+        "main.js": "0ce8d2c935413701e70c474ae95ce92f8d9355064f015feaff1960eed57ede4a"
+      },
+      "path": "spankbang"
+    },
+    {
+      "id": "stripchat",
+      "name": "StripChat",
+      "version": "1.0.238",
+      "description": "StripChat 成人直播：女主播／情侶／男主播／Trans",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "c4608fe961705789ff45a565b13c9480bdcedc72307b0e8395df73e8add400c3",
+        "main.js": "bb886781f905baf1592533581ccd801e5642b7512e0bddece1791c48efdffbb1"
+      },
+      "path": "stripchat"
+    },
+    {
+      "id": "supjav-cookie",
+      "name": "SupJAV",
+      "version": "1.0.259",
+      "description": "supjav.com JAV 模組，含分類、搜尋與 ST 播放解析（需先在模組頁完成瀏覽器驗證）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "bbdaf145c8c00cfd79e5702d2bfc9172a3ecaa01fe17d4e56d1c1cef4f4a7dbd",
+        "main.js": "6921e47de539efc7888a7e1d2787cbefed118b16e364d546182fee0da128204e"
+      },
+      "path": "supjav-cookie"
     },
     {
       "id": "taiquan",
@@ -394,18 +1779,364 @@
       }
     },
     {
+      "id": "thdh",
+      "name": "探花视频",
+      "version": "1.0.174",
+      "description": "探花视频（thdh.cc 系）模組：精品国产／日韩／综合及子分類、排序／字母／年份篩選、搜尋建議與 CDN 多線路 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "94d4eb2ad591e49e8eb13cba2443b4b8131991a6e5687d1b42c824db60c5266b",
+        "main.js": "0a382d99b4d3864c798c68b23074bfb6c72d36c4ba00da1fc60bb872d5105ae3"
+      },
+      "path": "thdh"
+    },
+    {
+      "id": "thumbzilla",
+      "name": "Thumbzilla",
+      "version": "1.0.257",
+      "description": "Thumbzilla 成人視頻：熱門與 39 個分類、排序篩選、搜尋、多畫質 MP4 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "6255ec3286bb6431e6677b6ff792dd710fdb8178c670b7e396062b15695329a5",
+        "main.js": "734cd5ee176b1d65d53b3be9f9d78f5358e03bf30f9f2f63fea2a9ac987ced09"
+      },
+      "path": "thumbzilla"
+    },
+    {
+      "id": "tubesafari",
+      "name": "TubeSafari",
+      "version": "1.0.220",
+      "description": "TubeSafari 綜合成人影片搜尋：熱門與站方分類瀏覽、排序篩選、搜尋聯想、推薦，常見來源（xHamster／TXXX／XVideos／PornHub）原生播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "01ee9d2a175d3bd8824d83a619d92ed0f9f9c2630817520438750721ecd52886",
+        "main.js": "e980b6c294f60cde438ba9b9a7e66718a67fd683807252c5e0806dceda6852fc"
+      },
+      "path": "tubesafari"
+    },
+    {
+      "id": "tvlive",
+      "name": "自訂 m3u 電視直播",
+      "version": "1.0.354",
+      "description": "自訂 m3u 電視直播：在模組設定新增 m3u/m3u8 播放列表地址（可多個，逐條管理），自動解析頻道分組與台標，同名頻道多條線路可切換",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "0f17eb1534d95f4f704f2ce045756dc387253afb1c828b4815ab82691a7fffa8",
+        "main.js": "5f5283011a3ca686f79215d9d97a2cffd691745076b11277351bb5a76be64fde"
+      },
+      "path": "tvlive"
+    },
+    {
+      "id": "tx634",
+      "name": "634影视",
+      "version": "1.0.173",
+      "description": "634.tv 成人影視：25 分區、排序篩選、搜尋聯想、多線路按碼率擇優播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "79f8ae48d46cdae1ab57fda6384373d7919f75ec621d71b94d1d2db14b2a3fbe",
+        "main.js": "f150d8e85d3c00bb210b188537b9673f0ff0609f7cb3ae1816226f05cbbdce47"
+      },
+      "path": "tx634"
+    },
+    {
+      "id": "uku",
+      "name": "U酷资源",
+      "version": "1.0.2",
+      "description": "U酷资源：MacCMS 采集接口，ukyun + ukm3u8 双线路，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "3cb0021798dc71c3e4feca481241317b79047a4f9cf1ac96c4e2e6d8dd0a2fc3",
+        "main.js": "de665564c7f43c90890d314f304ddc43bae4c9dbe8c908184ced39f60873e405"
+      },
+      "path": "uku"
+    },
+    {
+      "id": "webdav",
+      "name": "WebDAV",
+      "version": "1.0.436",
+      "description": "连接你的 WebDAV 服务器浏览和播放视频、看漫画、读 EPUB 小说（同名 srt／ass 字幕自动加载；在模块设置中填写服务器地址、账号和起始路径）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "95cc2a06c53adc1087ddb6ae94ee724bf1541bfc12606af5998bd0e9a98f4c89",
+        "main.js": "276febfb7e9f6d467644cf3ebfe5b2d51ff2acb78d336504213a45748a6f2e53"
+      },
+      "path": "webdav"
+    },
+    {
+      "id": "wenku8",
+      "name": "輕小說文庫",
+      "version": "1.0.423",
+      "description": "輕小說文庫（wenku8.net）小說模組：全站文庫分類、完結篩選、十大排行榜、書名/作者搜尋與聯想、推薦書流、分卷目錄、作者跳轉、書架同步與全文閱讀（站點啟用 Cloudflare，可在模組卡用瀏覽器驗證／登入）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "b2904227d3905266e19abcc886585c47186b8987ce7dd798770dfd8bd0ce89e6",
+        "main.js": "04fb40c4f63ac087de0cd3225446af700fdbde673e8da9a8381260aeddcdee77"
+      },
+      "path": "wenku8"
+    },
+    {
+      "id": "wnacg",
+      "name": "绅士漫画",
+      "version": "1.0.184",
+      "description": "紳士漫畫（wnacg）漢化漫畫模組：同人誌／單行本／雜誌短篇等分類、排行榜、標籤搜尋與建議、多話合集章節閱讀、自動切換線路（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "aa9e7cfae83902ff32cc1cc8ae72f11d37a6abcaf852de85e663ef2090b03b17",
+        "main.js": "a57b3c9c6d7ba215fb4071abc8d0218047db2e28ffadde929e78cec943697c74"
+      },
+      "path": "wnacg"
+    },
+    {
+      "id": "wowxxx",
+      "name": "WOWXXX",
+      "version": "1.0.325",
+      "description": "WOWXXX：免費高級片聚合站，片商／女優／類別／搜尋，2160p／720p／480p 直鏈 MP4 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "5d6a6c7da343841351230e5d4a9260c4bf071f8e56446612e4abf3ac32b5e5d3",
+        "main.js": "281a9a1a4a7e7a3002d2150eca5e86f356b14fab621ca995cd8aaebc356f171d"
+      },
+      "path": "wowxxx"
+    },
+    {
+      "id": "xbook",
+      "name": "xbook小说",
+      "version": "1.0.345",
+      "description": "xbook小说（xbookcn.net）小说模組：长篇目录、短篇 8 分类、双站搜尋、目錄與正文閱讀（需 app 小說閱讀器；长篇按 label 目录分章，短篇一帖一篇）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ae9d4a96df4c67b7fcb30d445e552344894f64e1b233adf3f2cafa0c6f7310c0",
+        "main.js": "17a92546694f0cf77c0f0fc0ad67d4d83b73038f3504e6e10706b569972bb78d"
+      },
+      "path": "xbook"
+    },
+    {
+      "id": "xhamster",
+      "name": "xHamster",
+      "version": "1.0.254",
+      "description": "xHamster 綜合成人視頻：推薦／最新／最佳／HD／4K 與熱門分類、搜尋篩選、HLS + MP4 多畫質播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "405cefe57d052c37269499e11e27e64895be042340c17f55a076600d8f2b4d95",
+        "main.js": "b86bac904bd2ec09e94464422282264c94de70b7f3375634e775d6816afefdf1"
+      },
+      "path": "xhamster"
+    },
+    {
+      "id": "xiaokonglong",
+      "name": "恐龙短剧",
+      "version": "1.0.322",
+      "description": "真人短剧 · 热播榜/全部剧集/题材频道",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "0f5be2355f98e74f4140ca0102d02e37f752c374cb5d01d64dd4d259d5c42972",
+        "main.js": "7110357b50440e40807d782340928e75999401638a605b767060b10770220c6a"
+      },
+      "path": "xiaokonglong"
+    },
+    {
+      "id": "xiaotang",
+      "name": "小唐短剧",
+      "version": "1.0.318",
+      "description": "短剧 · 最新/排行榜/26 个题材分类",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "f915677aa447e3df18410d6cab5b1157a3f3802aa56fd91f5c53c53c69c35b46",
+        "main.js": "052061db6bbfc34d9f82a37d853b86a5bad14ac8932450fcccec38a953febf53"
+      },
+      "path": "xiaotang"
+    },
+    {
+      "id": "xingbazy",
+      "name": "杏吧资源",
+      "version": "1.0.444",
+      "description": "杏吧资源（xingba111.com）。MacCMS 资源接口（JSON 主、XML 备）列表/详情/搜索，列表无封面时经详情补封面，播放为详情直给的 m3u8 主清单、play 内预解析到子清单。",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "04530e7df14a498c6253f611b96f1e3f183bbdf2232ce1d927b48f3c5a69dd1f",
+        "main.js": "553e19960f8599dd44da0f82fe39576e264134342bd17b0f42a8036db25a28d8"
+      },
+      "path": "xingbazy"
+    },
+    {
+      "id": "xlovecam",
+      "name": "XloveCam",
+      "version": "1.0.212",
+      "description": "XloveCam 公開直播間：全部／年輕女性／女士／成熟女性／情侶／女同性戀／戀物女性／跨性別／男性分類、熱門／評分／最新等排序與族裔／語言／身材篩選、主播搜尋、HLS 直播播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "f4f52f68d13ace2ad35c9aabc15d8cca4ea7547ed00854358d2c88318a0bfd50",
+        "main.js": "e01feead10a35f9a3394e26c99c5d91e12f9a4aa06c251fffa4bd6959d07ae9a"
+      },
+      "path": "xlovecam"
+    },
+    {
+      "id": "xnxx",
+      "name": "XNXX",
+      "version": "1.0.301",
+      "description": "XNXX 成人影片模組：今日精選／熱門／上月最佳與標籤分類、搜尋篩選、HLS 自適應 + MP4 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "d4a5fd14b849d00a10bfe33a8188370553155a15f02eb23422e521febea1fc58",
+        "main.js": "36e1583eba4fc3021d2ec6da5be7a59ae2af67cabca0d62f65dc159c812314fc"
+      },
+      "path": "xnxx"
+    },
+    {
+      "id": "xojav",
+      "name": "XOJAV",
+      "version": "1.0.349",
+      "description": "XOJAV 模組：最近更新／熱門／近期最佳與中文字幕、無碼、台灣AV、日本AV等分類，排序篩選、搜尋與 HLS 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "357cc1cd54fb7d788a58b458bce4df538d1dbbe9794a35cc079171c8b11817c3",
+        "main.js": "bde829763d80833f36b3f11457edbdf62ec660bd009d849c58e64c650f1a87f0"
+      },
+      "path": "xojav"
+    },
+    {
+      "id": "xs99",
+      "name": "99小说",
+      "version": "1.0.350",
+      "description": "99小说（99xs.sbs）小说模組：最新更新、9 個分類、搜尋、詳情與正文閱讀（一篇文章按頁拆成多章；需 app 小說閱讀器）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "b006315ca768b8d32a1c60d3f8f8d875b91d20d177b9082ce75667945a5b8ba3",
+        "main.js": "f519b227fb542d7073a4a2f7b41b6a348539061a529c67e78d043a6690d9b6d0"
+      },
+      "path": "xs99"
+    },
+    {
+      "id": "xvideos",
+      "name": "XVideos",
+      "version": "1.0.249",
+      "description": "XVideos 綜合成人影片：最新／上月最佳與全分類瀏覽、搜尋篩選、HLS + MP4 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "77f652e8d1e76825839f9c0a5fd7ec9022c6452f7851944d84b94c8bb857db05",
+        "main.js": "fd8e1be8cb732e011b16e51d7c809ded01f9289bcf5336ac2242c7e7068a94c8"
+      },
+      "path": "xvideos"
+    },
+    {
+      "id": "xykk",
+      "name": "小鴨看看",
+      "version": "1.0.246",
+      "description": "小鴨看看影視站适配（電影／電視劇／動漫／綜藝／短劇），含分類、篩選、搜索與多線路播放解析",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "008e0a30a6bef69bcb8e891ef88e0b8a94fef2438e9aa79409e6bb760eac711b",
+        "main.js": "9738cf1571547e4d018d2e55231daf970226614b6b9aaacf0fbaf000719b0e58"
+      },
+      "path": "xykk"
+    },
+    {
       "id": "yeguo",
       "name": "野果",
-      "version": "1.0.2",
+      "version": "1.0.412",
       "description": "分类短剧 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "guoapp-modules/yeguo",
-      "tag": "v1.0.2",
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
       "sha256": {
-        "manifest.json": "8d7c1e5d2e92dcc70f37310416b1320ce595f3dba1830eef570bf665e2c934e6",
-        "main.js": "12f676e06f4ba4911a76e8780c62692d7259124bb6a03c6fa7ddfdcbae4c6a93"
-      }
+        "manifest.json": "dbcb049b9bcac7230b879ea45b5fd9bd7341fc77ecfdebb65b529a8d2f93e041",
+        "main.js": "b547cfef6049b2410474eb8c6c3c9f5390fd215b445e4c36aa8281877afefec9"
+      },
+      "path": "yeguo"
+    },
+    {
+      "id": "yeshe",
+      "name": "夜社短剧",
+      "version": "1.0.400",
+      "description": "夜社短剧（AI短剧、擦边短剧、国产视频、日本AV、欧美无码、韩国BJ）：分类浏览、搜索建议、推荐流、封面与详情元数据补全、直连 m3u8 播放",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "754f0a6a0c3c8feef437bd473afb7eb40584f5bce306d738401cbabc64a2ef4d",
+        "main.js": "6329a94c56d8cc3aba22f84f6d39f2a550e056342ba827c8b1f0fafc96cdb1f4"
+      },
+      "path": "yeshe"
+    },
+    {
+      "id": "youporn",
+      "name": "YouPorn",
+      "version": "1.0.251",
+      "description": "YouPorn 成人影片模組：最新／好評／最多觀看與分類瀏覽、搜尋、HLS + MP4 多畫質播放（站點驗證經瀏覽器自愈）",
+      "api": 1,
+      "adult": true,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "3727b7489355d457de4ac03216fab8d6009fc456766cf28b9943398ea24b6e69",
+        "main.js": "d2523e386ea12d922069280f24f7c3711edaec0fe542ac21a1c71a213fa74351"
+      },
+      "path": "youporn"
     },
     {
       "id": "youzi",
@@ -420,6 +2151,21 @@
         "manifest.json": "4f3edae4ced68ced4c48bb8b1f53c6ac6dd7577789f2cfa11cd141b4ef296d01",
         "main.js": "c88eab4f7f9c223b9f2f291f9fe7496de0c810728cb965f2073fb5aa0f5287e1"
       }
+    },
+    {
+      "id": "zaimanhua",
+      "name": "再漫畫",
+      "version": "1.0.123",
+      "description": "再漫畫（zaimanhua.com）漫畫模組：分類瀏覽、搜尋、章節閱讀（需 app +149 起的漫畫閱讀器）",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "ac31c892aacf4813c1186582408a278d6873279fd450865e8113fa1d0e811e06",
+        "main.js": "a4f926dedac100a11710cfb42f15597d7be75c95c0ca6916272986cebba8469a"
+      },
+      "path": "zaimanhua"
     },
     {
       "id": "zh-asmr-merged",
@@ -448,6 +2194,21 @@
         "manifest.json": "5fb9d0c576a17689380aa70fe405d85a80ef1c6cdb7da763c159b602b57876ba",
         "main.js": "36e07995039676a2fea92635f396801e24b6b911c63abefb73784e12be5a603d"
       }
+    },
+    {
+      "id": "zy360",
+      "name": "360资源",
+      "version": "1.0.2",
+      "description": "360资源：MacCMS 采集接口，360zy 线路，分类、搜索、详情与播放。",
+      "api": 1,
+      "adult": false,
+      "repo": "zhao-zg/guoapp-modules",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "be9d4f2c5d89fdd1c6787eb76a4cd4bdb3864bd26b1c18eb86649b398279a86a",
+        "main.js": "9e21c538532463d3de4531f850888ef6f39e1b98925de718e283ecfa327db678"
+      },
+      "path": "zy360"
     }
   ]
 }

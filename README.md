@@ -28,19 +28,19 @@
 
 ## 多模块项目
 
-一个仓库也可以发布多个站源，按子目录组织，每个子目录各带 `manifest.json` 和 `main.js`：
+一个仓库也可以发布多个站源，按根目录下的子目录组织，每个子目录各带 `manifest.json` 和 `main.js`：
 
 ```
-modules/foo/manifest.json
-modules/foo/main.js
-modules/bar/manifest.json
-modules/bar/main.js
+foo/manifest.json
+foo/main.js
+bar/manifest.json
+bar/main.js
 ```
 
 索引里的每个模块各自一条，用 `path` 指向子目录，标签是整个项目的发版标签，条目的版本取各自清单里的版本：
 
 ```json
-{ "id": "foo", "repo": "guoapp-modules/pack", "tag": "v2.0.0", "path": "modules/foo", "version": "1.2.0" }
+{ "id": "foo", "repo": "guoapp-modules/pack", "tag": "v2.0.0", "path": "foo", "version": "1.2.0" }
 ```
 
 `update_index.py` 会自动识别：根目录有 `manifest.json` 的按单模块处理，否则扫描第一层子目录。多模块项目的索引条目需要应用 2.0.7+147 起才能安装，旧版应用会因下载路径不符拒绝安装该条目，但不影响其他模块。
@@ -63,4 +63,3 @@ modules/bar/main.js
 - https://cdn.jsdelivr.net/gh/zhao-zg/index@main/subscriptions/cms.json
 
 只收录 MacCMS 采集接口，同一后台的镜像只留一条（非凡、卧龙、无尽这类多域名镜像不重复收）。应用导入订阅时会逐个探测站点，连不上的自动跳过，所以列表里可以保留暂时失效的接口。维护时用 `python3 scripts/check_subscription.py subscriptions/cms.json --probe` 查看哪些已经不通，长期失效的再删。推送后工作流会校验格式并清理 CDN 缓存。
-

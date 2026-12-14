@@ -23,7 +23,9 @@ CAPABILITIES = {
     "live",
     "search", "account", "suggestions", "recommendations", "danmaku", "devices",
     "rankings", "seasons", "cover", "metadata", "catalogState", "mediaAuth",
+    "comic", "novel", "library",
 }
+LIBRARY_KIND_LIMIT = 16
 
 
 def string_list(value) -> bool:
@@ -166,6 +168,29 @@ def manifest_problems(manifest: dict, repo: str | None, tag: str | None, tag_mus
     for name in capabilities:
         if name not in CAPABILITIES:
             errors.append(f"未知的能力 {name}")
+    for field in ("comic", "novel"):
+        if field in manifest and not isinstance(manifest[field], bool):
+            errors.append(f"{field} 须为 true 或 false")
+        elif manifest.get(field) is True and field not in capabilities:
+            errors.append(f"声明 {field} 时须同时声明 {field} 能力")
+    if manifest.get("comic") is True and manifest.get("novel") is True:
+        errors.append("comic 与 novel 不能同时声明")
+    kinds = manifest.get("libraryKinds", [])
+    if not isinstance(kinds, list):
+        errors.append("libraryKinds 须为数组")
+        kinds = []
+    if len(kinds) > LIBRARY_KIND_LIMIT:
+        errors.append(f"libraryKinds 最多 {LIBRARY_KIND_LIMIT} 个")
+    if kinds and "library" not in capabilities:
+        errors.append("声明 libraryKinds 时须同时声明 library 能力")
+    seen_kinds = set()
+    for kind in kinds:
+        if not isinstance(kind, dict) or not isinstance(kind.get("id"), str) or not kind["id"].strip() \
+                or not isinstance(kind.get("name"), str) or not kind["name"].strip() \
+                or not isinstance(kind.get("style", ""), str) or kind["id"] in seen_kinds:
+            errors.append("libraryKinds 的每一项须有 id 和 name，且 id 不重复")
+            break
+        seen_kinds.add(kind["id"])
     paths = manifest.get("mediaAuthPaths", [])
     if string_list(paths):
         if ("mediaAuth" in capabilities) != bool(paths):
