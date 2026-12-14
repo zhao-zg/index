@@ -24,6 +24,7 @@ CAPABILITIES = {
     "search", "account", "suggestions", "recommendations", "danmaku", "devices",
     "rankings", "seasons", "cover", "metadata", "catalogState", "mediaAuth",
     "comic", "novel", "library",
+    "coverDecrypt",
 }
 LIBRARY_KIND_LIMIT = 16
 
@@ -168,6 +169,8 @@ def manifest_problems(manifest: dict, repo: str | None, tag: str | None, tag_mus
     for name in capabilities:
         if name not in CAPABILITIES:
             errors.append(f"未知的能力 {name}")
+    if "coverDecrypt" in capabilities and manifest.get("api") != 2:
+        errors.append("coverDecrypt 能力需要 api 为 2")
     for field in ("comic", "novel"):
         if field in manifest and not isinstance(manifest[field], bool):
             errors.append(f"{field} 须为 true 或 false")
