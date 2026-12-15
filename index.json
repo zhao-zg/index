@@ -238,6 +238,20 @@
       }
     },
     {
+      "id": "chengguo",
+      "name": "橙果短剧",
+      "version": "1.0.5",
+      "description": "橙果短剧：Nuxt 直出 + AES-128 HLS，真人/AI短剧/AI漫剧/AI魔改/原创，分类/分页/加密搜索接口/选集播放，加密封面 AES-CBC 解密（api2 coverDecrypt），站点 APP 专属锁定集自动切黄柚/柚子/绿果同名源播放（标题归一化+相似度匹配防错剧）",
+      "api": 2,
+      "adult": true,
+      "repo": "mnyyds/chengguo",
+      "tag": "v1.0.5",
+      "sha256": {
+        "manifest.json": "107c79eb6c2fea54d4c066d9a00ef6302e4b0185223850cf9d4fdfbfa06664ac",
+        "main.js": "f4739b199fe9ab214dda248bad03951b8ec5d3ffd57d6e6d2233e3a03c79d606"
+      }
+    },
+    {
       "id": "cosplaytele",
       "name": "CosplayTele",
       "version": "1.0.205",
