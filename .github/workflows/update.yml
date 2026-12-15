@@ -10,6 +10,8 @@ on:
       - modules.json
       - "subscriptions/**"
       - scripts/check_subscription.py
+      - scripts/update_index.py
+      - scripts/check_module.py
 
 permissions:
   contents: write

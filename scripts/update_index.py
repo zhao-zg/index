@@ -34,9 +34,9 @@ def latest_tag(repo: str, token: str | None) -> str | None:
     return None if raw is None else json.loads(raw)["tag_name"]
 
 
-def entry_for(repo: str, tag: str, files: dict[str, bytes]) -> dict:
+def entry_for(repo: str, tag: str, files: dict[str, bytes], path: str = "") -> dict:
     manifest = json.loads(files["manifest.json"])
-    return {
+    entry = {
         "id": manifest["id"],
         "name": manifest["name"],
         "version": manifest["version"],
@@ -47,6 +47,38 @@ def entry_for(repo: str, tag: str, files: dict[str, bytes]) -> dict:
         "tag": tag,
         "sha256": {name: hashlib.sha256(data).hexdigest() for name, data in files.items()},
     }
+    if path:
+        entry["path"] = path
+    return entry
+
+
+def listing(repo: str, tag: str, path: str, token: str | None) -> list[dict] | None:
+    url = f"{API}/repos/{repo}/contents/{path}?ref={tag}" if path else f"{API}/repos/{repo}/contents?ref={tag}"
+    raw = download(url, token)
+    return None if raw is None else json.loads(raw)
+
+
+def module_files(repo: str, tag: str, path: str, token: str | None) -> dict[str, bytes]:
+    prefix = f"{path}/" if path else ""
+    return {name: download(RAW.format(repo=repo, tag=tag, file=prefix + name), token) for name in FILES}
+
+
+def project_modules(repo: str, tag: str, token: str | None) -> list[tuple[str, dict[str, bytes]]]:
+    root = listing(repo, tag, "", token)
+    if root is None:
+        return []
+    names = {item["name"] for item in root if isinstance(item, dict)}
+    if set(FILES) <= names:
+        return [("", module_files(repo, tag, "", token))]
+    modules = []
+    for item in root:
+        if not isinstance(item, dict) or item.get("type") != "dir":
+            continue
+        folder = item["name"]
+        children = listing(repo, tag, folder, token) or []
+        if set(FILES) <= {child["name"] for child in children if isinstance(child, dict)}:
+            modules.append((folder, module_files(repo, tag, folder, token)))
+    return modules
 
 
 def main() -> int:
@@ -67,7 +99,7 @@ def main() -> int:
     removed = set()
     for entry in index["modules"]:
         if entry["repo"] in repos:
-            entries[(entry["repo"], entry["api"])] = entry
+            entries[(entry["repo"], entry.get("path", ""), entry["api"])] = entry
         elif entry["repo"] not in removed:
             removed.add(entry["repo"])
             changes.append(f"- 撤下 {entry['name']}（{entry['repo']}）")
@@ -79,37 +111,47 @@ def main() -> int:
         if tag is None:
             warnings.append(f"{repo}：仓库不存在或还没有 Release")
             continue
-        if any(existing["repo"] == repo and existing["tag"] == tag for existing in entries.values()):
+        modules = project_modules(repo, tag, token)
+        if not modules:
+            warnings.append(f"{repo} {tag}：根目录和第一层子目录里都没有 manifest.json 和 main.js")
             continue
-        files = {name: download(RAW.format(repo=repo, tag=tag, file=name)) for name in FILES}
-        missing = [name for name, data in files.items() if data is None]
-        if missing:
-            warnings.append(f"{repo} {tag}：缺少 {'、'.join(missing)}")
-            continue
-        errors = problems(files["manifest.json"], files["main.js"], repo=repo.split("/")[1], tag=tag)
-        if errors:
-            warnings.append(f"{repo} {tag}：" + "；".join(errors))
-            continue
-        entry = entry_for(repo, tag, files)
-        if entry["api"] not in API_VERSIONS:
-            warnings.append(f"{repo} {tag}：api {entry['api']} 不在支持范围内")
-            continue
-        previous = entries.get((repo, entry["api"]))
-        known = any(existing["id"] == entry["id"] for existing in entries.values())
-        clash = next((other["repo"] for other in entries.values()
-                      if other["id"] == entry["id"] and other["repo"] != repo), None)
-        if clash:
-            warnings.append(f"{repo} {tag}：标识 {entry['id']} 已被 {clash} 使用")
-            continue
-        entries[(repo, entry["api"])] = entry
-        if previous:
-            changes.append(f"- {entry['name']}（{repo}）{previous['version']} → {entry['version']}，"
-                           f"[代码差异](https://github.com/{repo}/compare/{previous['tag']}...{tag})")
-        elif known:
-            changes.append(f"- {entry['name']}（{repo}）新增 api {entry['api']} 版本 {entry['version']}，"
-                           f"[代码](https://github.com/{repo}/tree/{tag})")
-        else:
-            changes.append(f"- 上架 {entry['name']}（{repo}）{entry['version']}，[代码](https://github.com/{repo}/tree/{tag})")
+        for path, files in modules:
+            if any(data is None for data in files.values()):
+                warnings.append(f"{repo} {tag}：{path or '根目录'} 缺少文件")
+                continue
+            if path:
+                errors = problems(files["manifest.json"], files["main.js"], tag=tag, tag_must_match=False)
+                manifest = json.loads(files["manifest.json"])
+                if manifest.get("id") != path:
+                    errors.append(f"目录名 {path} 须与模块标识相同")
+            else:
+                errors = problems(files["manifest.json"], files["main.js"], repo=repo.split("/")[1], tag=tag)
+            if errors:
+                warnings.append(f"{repo} {tag}：{path or '根目录'} " + "；".join(errors))
+                continue
+            entry = entry_for(repo, tag, files, path)
+            if entry["api"] not in API_VERSIONS:
+                warnings.append(f"{repo} {tag}：{path or '根目录'} api {entry['api']} 不在支持范围内")
+                continue
+            previous = entries.get((repo, path, entry["api"]))
+            if previous and previous["tag"] == tag:
+                continue
+            known = any(existing["id"] == entry["id"] for existing in entries.values())
+            clash = next((other["repo"] for other in entries.values()
+                          if other["id"] == entry["id"] and (other["repo"], other.get("path", "")) != (repo, path)), None)
+            if clash:
+                warnings.append(f"{repo} {tag}：标识 {entry['id']} 已被 {clash} 使用")
+                continue
+            entries[(repo, path, entry["api"])] = entry
+            where = f"（{repo}，{path}）" if path else f"（{repo}）"
+            if previous:
+                changes.append(f"- {entry['name']}{where}{previous['version']} → {entry['version']}，"
+                               f"[代码差异](https://github.com/{repo}/compare/{previous['tag']}...{tag})")
+            elif known:
+                changes.append(f"- {entry['name']}{where}新增 api {entry['api']} 版本 {entry['version']}，"
+                               f"[代码](https://github.com/{repo}/tree/{tag})")
+            else:
+                changes.append(f"- 上架 {entry['name']}{where}{entry['version']}，[代码](https://github.com/{repo}/tree/{tag})")
     index = {"format": FORMAT, "modules": sorted(entries.values(), key=lambda entry: (entry["id"], entry["api"]))}
     (ROOT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for warning in warnings:

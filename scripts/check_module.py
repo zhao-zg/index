@@ -132,7 +132,7 @@ def dynamic_hosts_problems(manifest: dict) -> list[str]:
     return errors
 
 
-def manifest_problems(manifest: dict, repo: str | None, tag: str | None) -> list[str]:
+def manifest_problems(manifest: dict, repo: str | None, tag: str | None, tag_must_match: bool = True) -> list[str]:
     errors = []
     module_id = manifest.get("id")
     if not isinstance(module_id, str) or not ID_PATTERN.match(module_id):
@@ -144,7 +144,7 @@ def manifest_problems(manifest: dict, repo: str | None, tag: str | None) -> list
     version = manifest.get("version")
     if not isinstance(version, str) or not VERSION_PATTERN.match(version):
         errors.append("version 须为“主版本.次版本.修订号”，例如 1.0.0")
-    elif tag is not None and tag != "v" + version:
+    elif tag is not None and tag_must_match and tag != "v" + version:
         errors.append(f"标签 {tag} 须为 v{version}")
     if not isinstance(manifest.get("description", ""), str):
         errors.append("description 须为字符串")
@@ -202,7 +202,8 @@ def code_problems(text: str) -> list[str]:
     return errors
 
 
-def problems(manifest_raw: bytes, code_raw: bytes, repo: str | None = None, tag: str | None = None) -> list[str]:
+def problems(manifest_raw: bytes, code_raw: bytes, repo: str | None = None, tag: str | None = None,
+             tag_must_match: bool = True) -> list[str]:
     errors = []
     if len(manifest_raw) > MANIFEST_BYTES:
         errors.append(f"{MANIFEST} 超过 {MANIFEST_BYTES >> 10} KB")
@@ -214,7 +215,7 @@ def problems(manifest_raw: bytes, code_raw: bytes, repo: str | None = None, tag:
         return errors + [f"{MANIFEST} 无法解析：{error}"]
     if not isinstance(manifest, dict):
         return errors + [f"{MANIFEST} 须为对象"]
-    errors += manifest_problems(manifest, repo, tag)
+    errors += manifest_problems(manifest, repo, tag, tag_must_match)
     try:
         text = code_raw.decode("utf-8")
     except UnicodeDecodeError:
