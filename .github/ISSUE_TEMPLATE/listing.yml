@@ -26,6 +26,8 @@ body:
       options:
         - label: 仓库公开，仓库名与模块标识相同，已用 template 的 CI 发布 Release
           required: true
+        - label: 已在 manifest.json 声明合法 category，且标识与别名不与已上架模块重复
+          required: true
         - label: 以 GPL-3.0 许可发布，根目录保留 template 自带的 LICENSE
           required: true
         - label: 代码未压缩、未混淆，只请求清单 hosts 里的域名

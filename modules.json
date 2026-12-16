@@ -19,5 +19,26 @@
     "guoapp-modules/sorani",
     "guoapp-modules/taiquan",
     "guoapp-modules/yeguo"
-  ]
+  ],
+  "categories": {
+    "beabox": "video",
+    "chaoliu": "video",
+    "dsd": "video",
+    "duanju-one": "drama",
+    "guipian": "video",
+    "hanime1": "anime",
+    "hanxiaoquan": "video",
+    "heitao": "drama",
+    "huangdou": "drama",
+    "huangguo-old": "drama",
+    "huangguo-video": "video",
+    "huangguoai": "drama",
+    "huangju": "drama",
+    "ikanbot": "video",
+    "jinguoduanju": "drama",
+    "missav": "video",
+    "sorani": "anime",
+    "taiquan": "video",
+    "yeguo": "drama"
+  }
 }
