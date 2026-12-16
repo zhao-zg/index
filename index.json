@@ -3340,15 +3340,15 @@
     {
       "id": "zh-asmr-merged",
       "name": "中文ASMR",
-      "version": "1.0.2",
-      "description": "ASMRmoon；步非烟asmrgay；",
+      "version": "1.0.3",
+      "description": "ASMRmoon；步非烟asmrgay；搜索可搜音频标题；",
       "api": 1,
       "adult": true,
       "repo": "mnyyds/zh-asmr-merged",
-      "tag": "v1.0.2",
+      "tag": "v1.0.3",
       "sha256": {
-        "manifest.json": "8fe5e6f35fa9b87405aebf763c2570b344d0a5472d9c2fc7d1b0425115664961",
-        "main.js": "8e043c8af5ce2aa5063f88b0d37bab2ec0bf34eb1d865632ee14b74b91424b5a"
+        "manifest.json": "2416160ae2e3bb2fd0e0a0b8c4cce352d7bbc650a7a821852825c08d94de2213",
+        "main.js": "3a6a5186b56071e70c62d219e0e026ab6a9efc1ac402d0a11d19f7d7840da789"
       }
     },
     {
