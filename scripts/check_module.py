@@ -19,6 +19,10 @@ DYNAMIC_HOST_MODES = ("discovered", "script")
 DYNAMIC_HOST_MAX = 8
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+$")
+CATEGORIES = (
+    "drama", "video", "anime", "comic", "gallery",
+    "novel", "live", "audio", "service", "other",
+)
 CAPABILITIES = {
     "live",
     "search", "account", "suggestions", "recommendations", "danmaku", "devices",
@@ -158,6 +162,10 @@ def manifest_problems(manifest: dict, repo: str | None, tag: str | None, tag_mus
         errors.append("api 须为 " + " 或 ".join(str(version) for version in API_VERSIONS))
     if not isinstance(manifest.get("adult"), bool):
         errors.append("adult 须为 true 或 false")
+    if "category" in manifest:
+        category = manifest["category"]
+        if not isinstance(category, str) or category not in CATEGORIES:
+            errors.append("category 须为 " + "、".join(CATEGORIES) + " 之一")
     for field in ("hosts", "aliases", "hostSuffixes", "mediaAuthPaths"):
         if field in manifest and not string_list(manifest[field]):
             errors.append(f"{field} 须为字符串数组")

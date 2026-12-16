@@ -5,7 +5,7 @@ labels: [上架申请]
 body:
   - type: markdown
     attributes:
-      value: 提交前请先读 [上架说明](https://github.com/guoapp-modules/index#上架)，确认模块满足其中的要求。
+      value: 提交前请先读 [上架说明](https://github.com/zhao-zg/index#上架)，确认模块满足其中的要求。
   - type: input
     id: repository
     attributes:
@@ -25,6 +25,8 @@ body:
       label: 确认
       options:
         - label: 仓库公开，仓库名与模块标识相同，已用 template 的 CI 发布 Release
+          required: true
+        - label: 已在 manifest.json 声明合法 category，且标识与别名不与已上架模块重复
           required: true
         - label: 以 GPL-3.0 许可发布，根目录保留 template 自带的 LICENSE
           required: true
