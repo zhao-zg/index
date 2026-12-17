@@ -239,6 +239,22 @@
       "kind": "video"
     },
     {
+      "id": "ai2048",
+      "name": "2048AI",
+      "version": "1.0.10",
+      "description": "2048AI短剧。v1.0.10 修封面不加载：hr-ai 封面是前100字节 XOR 加密图，升 api2 加 coverDecrypt 解密（四库封面全覆盖）。v1.0.9 接入官方发布页全部有视频的线路：2048网站（永久地址2048ai1.com+备用2048ai2.com/2048ai.vip/2048ai.xyz/mdcmai5.xyz等，接口域名换了自动重新发现）+2048短剧H5/APP（2048crdj01/04.com、2048dj2/04/08.com、2048jd.com）+芒果短剧（2048yc.com）+闲鱼短剧（xyai01/02.com），三个短剧库分类/搜索/详情/游客播放全接，搜索精确不到自动模糊兜底。",
+      "api": 2,
+      "adult": true,
+      "repo": "mnyyds/ai2048",
+      "tag": "v1.0.10",
+      "sha256": {
+        "manifest.json": "4afe80ecbcba5dd6f8e64da5895e6ad2e24cf641363cab0fe92087db93855e1c",
+        "main.js": "7b42be11eccc17ff1c1f64bd1b08f359bde6c5754ea4ff983017cf7a603608db"
+      },
+      "category": "drama",
+      "kind": "video"
+    },
+    {
       "id": "aigo",
       "name": "爱果短剧",
       "version": "1.0.0",
