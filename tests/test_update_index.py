@@ -256,13 +256,15 @@ class RequirementsTests(unittest.TestCase):
         self.assertEqual(ui.derive_requirements({}), [])
         self.assertEqual(ui.derive_requirements({"auth": {}, "settings": []}), [])
         self.assertEqual(ui.derive_requirements({"auth": {"url": "  "}, "settings": {}}), [])
-        self.assertEqual(ui.derive_requirements({"auth": "https://x", "settings": {"defaults": {}, "schema": []}}), [])
+        self.assertEqual(ui.derive_requirements({"auth": "https://x", "settings": {}}), [])
+        self.assertEqual(ui.derive_requirements({"settings": {}}), [])
+        self.assertEqual(ui.derive_requirements({"settings": "x"}), [])
 
     def test_derive_login_and_settings(self):
         self.assertEqual(ui.derive_requirements({"auth": {"url": "https://x/login"}}), ["login"])
         self.assertEqual(ui.derive_requirements({"settings": [{"id": "baseUrl"}]}), ["settings"])
-        self.assertEqual(ui.derive_requirements({"settings": {"defaults": {"baseUrl": "x"}}}), ["settings"])
-        self.assertEqual(ui.derive_requirements({"settings": {"schema": [{"id": "baseUrl"}]}}), ["settings"])
+        self.assertEqual(ui.derive_requirements({"settings": {"baseUrl": "https://x"}}), ["settings"])
+        self.assertEqual(ui.derive_requirements({"settings": {"baseUrl": {"default": "https://x"}}}), ["settings"])
         both = {"auth": {"url": "https://x/login"}, "settings": [{"id": "baseUrl"}]}
         self.assertEqual(ui.derive_requirements(both), ["login", "settings"])
 

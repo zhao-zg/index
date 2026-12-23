@@ -129,8 +129,8 @@ def derive_requirements(manifest: dict) -> list[str]:
         if any(isinstance(item, dict) for item in settings):
             requirements.append("settings")
     elif isinstance(settings, dict):
-        defaults, schema = settings.get("defaults"), settings.get("schema")
-        if (isinstance(defaults, dict) and defaults) or (isinstance(schema, list) and schema):
+        # 与模块运行时一致：{"键": 默认值} 这种对象写法也算配置了设置项
+        if settings:
             requirements.append("settings")
     return requirements
 
