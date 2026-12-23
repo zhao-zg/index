@@ -169,6 +169,10 @@
       },
       "category": "novel",
       "kind": "novel",
+      "requirements": [
+        "login",
+        "settings"
+      ],
       "path": "69shuba"
     },
     {
@@ -335,6 +339,9 @@
       },
       "category": "novel",
       "kind": "novel",
+      "requirements": [
+        "login"
+      ],
       "path": "alicesw"
     },
     {
@@ -1013,6 +1020,9 @@
       },
       "category": "comic",
       "kind": "comic",
+      "requirements": [
+        "login"
+      ],
       "path": "ehentai"
     },
     {
@@ -1912,6 +1922,9 @@
       },
       "category": "comic",
       "kind": "comic",
+      "requirements": [
+        "login"
+      ],
       "path": "jmcomic"
     },
     {
@@ -2404,6 +2417,9 @@
       },
       "category": "video",
       "kind": "video",
+      "requirements": [
+        "login"
+      ],
       "path": "missav"
     },
     {
@@ -2608,6 +2624,9 @@
       },
       "category": "video",
       "kind": "video",
+      "requirements": [
+        "settings"
+      ],
       "path": "nyku"
     },
     {
@@ -2795,6 +2814,9 @@
       },
       "category": "video",
       "kind": "video",
+      "requirements": [
+        "login"
+      ],
       "path": "porn91"
     },
     {
@@ -2863,6 +2885,9 @@
       },
       "category": "novel",
       "kind": "novel",
+      "requirements": [
+        "settings"
+      ],
       "path": "ptwxz"
     },
     {
@@ -2948,6 +2973,9 @@
       },
       "category": "video",
       "kind": "video",
+      "requirements": [
+        "login"
+      ],
       "path": "sehuatang"
     },
     {
@@ -3101,6 +3129,9 @@
       },
       "category": "video",
       "kind": "video",
+      "requirements": [
+        "login"
+      ],
       "path": "supjav-cookie"
     },
     {
@@ -3271,6 +3302,9 @@
       },
       "category": "service",
       "kind": "mixed",
+      "requirements": [
+        "settings"
+      ],
       "path": "webdav"
     },
     {

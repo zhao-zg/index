@@ -6,8 +6,8 @@
 
 - `modules.json` 是模块注册表，列出已上架的模块仓库和集中分类映射，由维护者手动修改。
 - 定时任务每 6 小时（也可在 Actions 里手动运行）查一遍这些仓库的最新 Release，取出该标签下的 `manifest.json` 和 `main.js`，校验后把版本、标签、两个文件的 sha256、`category` 和 `kind` 写进 `index.json`。
-- 生成前会校验整份输出索引；分类缺失、分类非法、分类冲突或 `kind` 非法都会让任务失败，不会写回 `index.json`。
-- 同一标签已存在时，任务只读取该标签的 `manifest.json` 来补全或刷新 `category`、`kind`，保留原标签和 sha256；`manifest.json` 与已记录的 sha256 不一致时给出警告并保留原条目。
+- 生成前会校验整份输出索引；分类缺失、分类非法、分类冲突、`kind` 非法或 `requirements` 非法都会让任务失败，不会写回 `index.json`。
+- 同一标签已存在时，任务只读取该标签的 `manifest.json` 来补全或刷新 `category`、`kind` 和 `requirements`，保留原标签和 sha256；`manifest.json` 与已记录的 sha256 不一致时给出警告并保留原条目。
 - 同一模块可同时保留多个 `api` 槽位的条目：任务只更新最新 Release 对应的槽位，低 `api` 的旧条目保留给旧版应用。
 - 模块仓库以 `modules.json` 的 `repos` 为准，不限制仓库所有者。
 - 应用按索引里的标签从 GitHub 或 jsDelivr 下载这两个文件，sha256 不符就拒绝安装，所以发版后再改动标签或文件不会生效。
@@ -82,7 +82,16 @@
 }
 ```
 
-旧版应用会忽略这两个新增字段。
+旧版应用会忽略这些新增字段。
+
+`requirements` 也是可选追加字段，由生成器从 `manifest.json` 推导，不能手写；旧版应用会忽略。允许值：
+
+| 值 | 推导条件 | 应用内标注 |
+| --- | --- | --- |
+| `login` | 清单声明了非空的 `auth.url` | 需登录 |
+| `settings` | 清单声明了非空的设置项（`settings` 数组，或 `settings.defaults` / `settings.schema`） | 需配置 |
+
+数组为空或字段缺失表示没有已知依赖；`update_index.py` 会校验其中只含允许值且不重复。应用在在线仓库与首次启动的站源选择列表里据此提示用户，避免把需要登录或配置才能用的站源当成开箱即用。
 
 ## 上架
 
@@ -133,7 +142,7 @@ python -m unittest discover -s tests
 python scripts/update_index.py --checker scripts --trusted zhao-zg --scope trusted
 ```
 
-GitHub 接口受限时可加 `--reuse-tags`，沿用 `index.json` 中已有的标签，只读取对应标签的 `manifest.json` 来刷新分类和内容类型。
+GitHub 接口受限时可加 `--reuse-tags`，沿用 `index.json` 中已有的标签，只读取对应标签的 `manifest.json` 来刷新分类、内容类型与依赖条件。
 
 ## 请求新站源
 
@@ -151,3 +160,5 @@ GitHub 接口受限时可加 `--reuse-tags`，沿用 `index.json` 中已有的�
 - https://cdn.jsdelivr.net/gh/zhao-zg/index@main/subscriptions/cms.json
 
 只收录 MacCMS 采集接口，同一后台的镜像只留一条（非凡、卧龙、无尽这类多域名镜像不重复收）。应用导入订阅时会逐个探测站点，连不上的自动跳过，所以列表里可以保留暂时失效的接口。维护时用 `python3 scripts/check_subscription.py subscriptions/cms.json --probe` 查看哪些已经不通，长期失效的再删。推送后工作流会校验格式并清理 CDN 缓存。
+
+> AI生成

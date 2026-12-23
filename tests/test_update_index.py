@@ -243,6 +243,53 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(previous, before)
 
 
+class RequirementsTests(unittest.TestCase):
+    def manifest(self, **overrides):
+        data = {"id": "demo", "name": "Demo", "version": "1.2.3", "api": 2, "adult": False, "category": "video"}
+        data.update(overrides)
+        return data
+
+    def files(self, manifest):
+        return {"manifest.json": json.dumps(manifest, ensure_ascii=False).encode(), "main.js": b"// main"}
+
+    def test_derive_defaults_empty(self):
+        self.assertEqual(ui.derive_requirements({}), [])
+        self.assertEqual(ui.derive_requirements({"auth": {}, "settings": []}), [])
+        self.assertEqual(ui.derive_requirements({"auth": {"url": "  "}, "settings": {}}), [])
+        self.assertEqual(ui.derive_requirements({"auth": "https://x", "settings": {"defaults": {}, "schema": []}}), [])
+
+    def test_derive_login_and_settings(self):
+        self.assertEqual(ui.derive_requirements({"auth": {"url": "https://x/login"}}), ["login"])
+        self.assertEqual(ui.derive_requirements({"settings": [{"id": "baseUrl"}]}), ["settings"])
+        self.assertEqual(ui.derive_requirements({"settings": {"defaults": {"baseUrl": "x"}}}), ["settings"])
+        self.assertEqual(ui.derive_requirements({"settings": {"schema": [{"id": "baseUrl"}]}}), ["settings"])
+        both = {"auth": {"url": "https://x/login"}, "settings": [{"id": "baseUrl"}]}
+        self.assertEqual(ui.derive_requirements(both), ["login", "settings"])
+
+    def test_entry_for_includes_requirements_after_kind(self):
+        manifest = self.manifest(auth={"url": "https://x/login"}, settings=[{"id": "baseUrl"}])
+        entry = ui.entry_for("zhao-zg/demo", "v1.2.3", self.files(manifest), "", {})
+        self.assertEqual(entry["requirements"], ["login", "settings"])
+        self.assertEqual(list(entry)[-1], "requirements")
+        plain = ui.entry_for("zhao-zg/demo", "v1.2.3", self.files(self.manifest()), "", {})
+        self.assertNotIn("requirements", plain)
+
+    def test_refresh_entry_updates_and_clears_requirements(self):
+        previous = valid_entry(category="video", kind="video")
+        updated = ui.refresh_entry(previous, self.manifest(auth={"url": "https://x/login"}), {})
+        self.assertEqual(updated["requirements"], ["login"])
+        self.assertNotIn("requirements", previous)
+        cleared = ui.refresh_entry(updated, self.manifest(), {})
+        self.assertNotIn("requirements", cleared)
+
+    def test_validate_requirements(self):
+        ui.validate_index({"format": 1, "modules": [valid_entry(requirements=["login", "settings"])]})
+        for bad in ("login", ["sign"], ["login", "login"], [1], ["sign", "login"]):
+            with self.subTest(requirements=bad):
+                with self.assertRaisesRegex(ui.RegistryError, "requirements"):
+                    ui.validate_index({"format": 1, "modules": [valid_entry(requirements=bad)]})
+
+
 class ValidationTests(unittest.TestCase):
     def test_valid_full_index(self):
         index = {

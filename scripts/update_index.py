@@ -16,6 +16,7 @@ API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com/{repo}/{tag}/{file}"
 CATEGORIES = ("drama", "video", "anime", "comic", "gallery", "novel", "live", "audio", "service", "other")
 KINDS = ("video", "comic", "novel", "mixed")
+REQUIREMENTS = ("login", "settings")
 
 
 class RegistryError(ValueError):
@@ -117,6 +118,23 @@ def derive_kind(manifest: dict) -> str:
     return "video"
 
 
+def derive_requirements(manifest: dict) -> list[str]:
+    """从清单推导安装前就能确定的依赖条件：需登录、需配置。"""
+    requirements = []
+    auth = manifest.get("auth")
+    if isinstance(auth, dict) and isinstance(auth.get("url"), str) and auth["url"].strip():
+        requirements.append("login")
+    settings = manifest.get("settings")
+    if isinstance(settings, list):
+        if any(isinstance(item, dict) for item in settings):
+            requirements.append("settings")
+    elif isinstance(settings, dict):
+        defaults, schema = settings.get("defaults"), settings.get("schema")
+        if (isinstance(defaults, dict) and defaults) or (isinstance(schema, list) and schema):
+            requirements.append("settings")
+    return requirements
+
+
 def entry_for(
     repo: str,
     tag: str,
@@ -146,6 +164,9 @@ def entry_for(
         "category": resolve_category(manifest, categories, repo),
         "kind": derive_kind(manifest),
     }
+    requirements = derive_requirements(manifest)
+    if requirements:
+        entry["requirements"] = requirements
     if path:
         entry["path"] = path
     return entry
@@ -155,6 +176,11 @@ def refresh_entry(entry: dict, manifest: dict, categories: dict[str, str] | None
     updated = dict(entry)
     updated["category"] = resolve_category(manifest, categories, entry.get("repo"))
     updated["kind"] = derive_kind(manifest)
+    requirements = derive_requirements(manifest)
+    if requirements:
+        updated["requirements"] = requirements
+    else:
+        updated.pop("requirements", None)
     return updated
 
 
@@ -179,6 +205,14 @@ def validate_index(index: object) -> None:
         kind = entry.get("kind")
         if not isinstance(kind, str) or kind not in KINDS:
             errors.append(f"{label} 的 kind 缺失或非法：{kind!r}")
+        if "requirements" in entry:
+            requirements = entry.get("requirements")
+            if (
+                not isinstance(requirements, list)
+                or any(not isinstance(item, str) or item not in REQUIREMENTS for item in requirements)
+                or len(set(requirements)) != len(requirements)
+            ):
+                errors.append(f"{label} 的 requirements 非法：{requirements!r}；允许值：{'、'.join(REQUIREMENTS)}")
     if errors:
         raise RegistryError("索引校验失败：" + "；".join(errors))
 
@@ -217,11 +251,17 @@ def project_modules(repo: str, tag: str, token: str | None) -> list[tuple[str, d
     return modules
 
 
+def _field_text(value) -> str:
+    if isinstance(value, list):
+        return "、".join(str(item) for item in value) or "无"
+    return value or "无"
+
+
 def refresh_message(previous: dict, entry: dict) -> str | None:
-    changed = [field for field in ("category", "kind") if previous.get(field) != entry.get(field)]
+    changed = [field for field in ("category", "kind", "requirements") if previous.get(field) != entry.get(field)]
     if not changed:
         return None
-    details = "，".join(f"{field} {previous.get(field) or '无'} → {entry.get(field)}" for field in changed)
+    details = "，".join(f"{field} {_field_text(previous.get(field))} → {_field_text(entry.get(field))}" for field in changed)
     where = entry["repo"] + (f"，{entry['path']}" if entry.get("path") else "")
     return f"- {entry['name']}（{where}）{entry['version']} 更新 {details}"
 
@@ -275,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--trusted", required=True, help="可信组织，其下的仓库直接更新")
     parser.add_argument("--scope", choices=("trusted", "community"), required=True)
     parser.add_argument("--summary", type=Path, help="把变更说明写入此文件")
-    parser.add_argument("--reuse-tags", action="store_true", help="不查询最新 Release，只按索引已有标签刷新分类和内容类型")
+    parser.add_argument("--reuse-tags", action="store_true", help="不查询最新 Release，只按索引已有标签刷新分类、内容类型与依赖条件")
     args = parser.parse_args(argv)
     sys.path.insert(0, str(args.checker.resolve()))
     from check_module import API_VERSIONS, problems
