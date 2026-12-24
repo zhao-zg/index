@@ -1,11 +1,13 @@
 import contextlib
 import hashlib
+import http.client
 import io
 import json
 import shutil
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -31,6 +33,71 @@ def valid_entry(**overrides):
     }
     entry.update(overrides)
     return entry
+
+
+class FakeResponse:
+    def __init__(self, payload=b"data"):
+        self.payload = payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self):
+        return self.payload
+
+
+class DownloadTests(unittest.TestCase):
+    def test_missing_file_returns_none(self):
+        error = urllib.error.HTTPError("https://example.com", 404, "Not Found", None, io.BytesIO(b""))
+        with mock.patch.object(ui.urllib.request, "urlopen", side_effect=error):
+            self.assertIsNone(ui.download("https://example.com", sleep=lambda _: None))
+
+    def test_retries_transient_network_errors(self):
+        sleeps = []
+        failures = [
+            http.client.RemoteDisconnected("Remote end closed connection without response"),
+            TimeoutError("timed out"),
+        ]
+
+        def fake_urlopen(*args, **kwargs):
+            if failures:
+                raise failures.pop(0)
+            return FakeResponse(b"payload")
+
+        with mock.patch.object(ui.urllib.request, "urlopen", side_effect=fake_urlopen):
+            self.assertEqual(ui.download("https://example.com", sleep=sleeps.append), b"payload")
+        self.assertEqual(sleeps, [1, 2])
+
+    def test_server_error_is_retried(self):
+        responses = [urllib.error.HTTPError("https://example.com", 502, "Bad Gateway", None, io.BytesIO(b""))]
+
+        def fake_urlopen(*args, **kwargs):
+            item = responses.pop(0)
+            if isinstance(item, Exception):
+                raise item
+            return item
+
+        responses.append(FakeResponse(b"ok"))
+        with mock.patch.object(ui.urllib.request, "urlopen", side_effect=fake_urlopen):
+            self.assertEqual(ui.download("https://example.com", sleep=lambda _: None), b"ok")
+
+    def test_gives_up_after_retries(self):
+        with mock.patch.object(
+            ui.urllib.request, "urlopen", side_effect=http.client.RemoteDisconnected("closed")
+        ) as urlopen:
+            with self.assertRaisesRegex(ui.DownloadError, "已重试 3 次"):
+                ui.download("https://example.com", sleep=lambda _: None)
+        self.assertEqual(urlopen.call_count, 3)
+
+    def test_non_retryable_http_error_raises(self):
+        error = urllib.error.HTTPError("https://example.com", 403, "Forbidden", None, io.BytesIO(b""))
+        with mock.patch.object(ui.urllib.request, "urlopen", side_effect=error) as urlopen:
+            with self.assertRaises(urllib.error.HTTPError):
+                ui.download("https://example.com", sleep=lambda _: None)
+        self.assertEqual(urlopen.call_count, 1)
 
 
 class CategoryTests(unittest.TestCase):
@@ -607,6 +674,25 @@ class MainTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(self.read_index()["modules"], [])
         self.assertIn("坏模块", output)
+
+    def test_repo_download_failure_skips_repo_without_aborting(self):
+        files = self.files(self.manifest(id="good", name="Good", category="video"))
+        self.write_registry(repos=["zhao-zg/bad", "zhao-zg/good"])
+        self.write_index([])
+
+        def fake_modules(repo, tag, token):
+            if repo == "zhao-zg/bad":
+                raise ui.DownloadError("Remote end closed connection without response")
+            return [("", files)]
+
+        with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
+            ui, "project_modules", side_effect=fake_modules
+        ):
+            code, output = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertEqual([entry["id"] for entry in self.read_index()["modules"]], ["good"])
+        self.assertIn("zhao-zg/bad", output)
+        self.assertIn("跳过", output)
 
 
 if __name__ == "__main__":

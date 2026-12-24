@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
@@ -14,6 +16,7 @@ FORMAT = 1
 FILES = ("manifest.json", "main.js")
 API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com/{repo}/{tag}/{file}"
+RETRIES = 3
 CATEGORIES = ("drama", "video", "anime", "comic", "gallery", "novel", "live", "audio", "service", "other")
 KINDS = ("video", "comic", "novel", "mixed")
 REQUIREMENTS = ("login", "settings")
@@ -23,18 +26,33 @@ class RegistryError(ValueError):
     pass
 
 
-def download(url: str, token: str | None = None) -> bytes | None:
+class DownloadError(RuntimeError):
+    """重试后仍然取不到远端文件；这类失败只影响对应的仓库，不应中断整轮更新。"""
+
+
+def download(url: str, token: str | None = None, retries: int = RETRIES, sleep=time.sleep) -> bytes | None:
     headers = {"User-Agent": "zhao-zg-index"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
         headers["Accept"] = "application/vnd.github+json"
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
-            return response.read()
-    except urllib.error.HTTPError as error:
-        if error.code == 404:
-            return None
-        raise
+    failure: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return None
+            # 403 等确定性错误直接抛出；429 和 5xx 属于临时故障，重试后仍失败才算拉取失败
+            if error.code != 429 and error.code < 500:
+                raise
+            failure = error
+        except (urllib.error.URLError, http.client.HTTPException, OSError) as error:
+            # 连接被对端重置、超时、DNS 抖动等都可能出现一次，重试避免整轮索引更新失败
+            failure = error
+        if attempt < retries:
+            sleep(min(2 ** (attempt - 1), 4))
+    raise DownloadError(f"{url} 下载失败（已重试 {retries} 次）：{failure}")
 
 
 def latest_tag(repo: str, token: str | None) -> str | None:
@@ -341,7 +359,11 @@ def main(argv: list[str] | None = None) -> int:
             for entry in entries.values():
                 grouped[(entry["repo"], entry.get("path", ""), entry["tag"])].append(entry)
             for (repo, path, tag), same in sorted(grouped.items()):
-                raw_manifest = download(manifest_url(repo, tag, path), token)
+                try:
+                    raw_manifest = download(manifest_url(repo, tag, path), token)
+                except DownloadError as error:
+                    warnings.append(f"{repo} {tag}：{path or '根目录'} 拉取失败，本次跳过（{error}）")
+                    continue
                 if raw_manifest is None:
                     warnings.append(f"{repo} {tag}：{path or '根目录'} 缺少 manifest.json")
                     continue
@@ -370,11 +392,19 @@ def main(argv: list[str] | None = None) -> int:
                 trusted = repo.split("/")[0].lower() == args.trusted.lower()
                 if trusted != (args.scope == "trusted"):
                     continue
-                tag = latest_tag(repo, token)
+                try:
+                    tag = latest_tag(repo, token)
+                except DownloadError as error:
+                    warnings.append(f"{repo}：查询最新 Release 失败，本次跳过（{error}）")
+                    continue
                 if tag is None:
                     warnings.append(f"{repo}：仓库不存在或还没有 Release")
                     continue
-                modules = project_modules(repo, tag, token)
+                try:
+                    modules = project_modules(repo, tag, token)
+                except DownloadError as error:
+                    warnings.append(f"{repo} {tag}：拉取模块文件失败，本次跳过（{error}）")
+                    continue
                 if not modules:
                     warnings.append(f"{repo} {tag}：根目录和第一层子目录里都没有 manifest.json 和 main.js")
                     continue
