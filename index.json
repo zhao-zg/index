@@ -887,23 +887,6 @@
       "path": "dramasq"
     },
     {
-      "id": "dreamshorts",
-      "name": "DS短劇",
-      "version": "1.0.0",
-      "description": "DS短劇（DreamShorts）：AI 短劇首頁片池、本地目錄搜尋、標籤篩選、系列分集與 HLS 播放；站點無遠端搜尋，鎖定集數需登入與金幣解鎖。",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.26",
-      "sha256": {
-        "manifest.json": "225c04afbdde90da0a7b35435f525a7f771246ff6e092c9b746f74379b6d78ee",
-        "main.js": "8f25394841363880597571d50f6b2aae4a4eed309410fb09b17a46b128b1cc14"
-      },
-      "category": "drama",
-      "kind": "video",
-      "path": "dreamshorts"
-    },
-    {
       "id": "dsd",
       "name": "帝果",
       "version": "1.0.395",
