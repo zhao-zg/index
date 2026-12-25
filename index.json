@@ -1468,22 +1468,6 @@
       "path": "hgdju"
     },
     {
-      "id": "hongguonew2",
-      "name": "红果短剧（连季）",
-      "version": "1.0.2",
-      "description": "红果短剧连季版：多季拼成一条连续集数，自动下一集可跨季；真人剧/漫剧/AI剧/听书/小说，搜索弹幕，快速起播；选集纯数字一排5个方框",
-      "api": 1,
-      "adult": false,
-      "repo": "mnyyds/hongguonew2",
-      "tag": "v1.0.2",
-      "sha256": {
-        "manifest.json": "e8532292530bfe3f76870dc2a03678d58e8c3acffaf465ecc23ffe12353794a0",
-        "main.js": "91c546f8cf70f1e94808991b009a7d9e8ba076a8194b2ec6a48baeedca9d2286"
-      },
-      "category": "drama",
-      "kind": "video"
-    },
-    {
       "id": "hqporner",
       "name": "HQPorner",
       "version": "1.0.253",
