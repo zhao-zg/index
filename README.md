@@ -102,6 +102,7 @@
 要求：
 
 - 仓库公开，用 template 的 CI 发版；单模块仓库名与模块标识相同，多模块项目的子目录名与模块标识相同。
+- Release 标签下要直接包含 `manifest.json` 和 `main.js`（单模块放根目录，多模块放第一层子目录），只把模块打包成 zip 发布时索引无法收录。
 - 新模块在 `manifest.json` 中声明合法的 `category`；旧模块可通过 `modules.json` 的 `categories` 映射分类，两者同时存在时必须一致。
 - 以 GPL-3.0 许可发布，根目录保留 template 自带的 `LICENSE`。
 - 代码可读，不压缩、不混淆。
