@@ -487,7 +487,7 @@ class MainTests(unittest.TestCase):
         self.write_registry(repos=["zhao-zg/pack"], categories={"bar": "drama"})
         self.write_index([])
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
-            ui, "project_modules", return_value=[("foo", foo_files), ("bar", bar_files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("foo", foo_files), ("bar", bar_files)])
         ):
             code, output = self.run_main()
         self.assertEqual(code, 0)
@@ -509,7 +509,7 @@ class MainTests(unittest.TestCase):
         self.write_registry(categories={})
         self.write_index([])
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
-            ui, "project_modules", return_value=[("", root_files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("", root_files)])
         ):
             code, _ = self.run_main()
         self.assertEqual(code, 0)
@@ -536,7 +536,7 @@ class MainTests(unittest.TestCase):
         self.write_registry(repos=["zhao-zg/pack"], categories={"demo": "anime"})
         self.write_index([entry])
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
-            ui, "project_modules", return_value=[("demo", files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("demo", files)])
         ):
             code, output = self.run_main()
         self.assertEqual(code, 0)
@@ -559,7 +559,7 @@ class MainTests(unittest.TestCase):
         self.write_registry(repos=["zhao-zg/pack"], categories={})
         self.write_index([entry])
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
-            ui, "project_modules", return_value=[("demo", files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("demo", files)])
         ):
             code, output = self.run_main()
         self.assertEqual(code, 0)
@@ -604,7 +604,7 @@ class MainTests(unittest.TestCase):
         (self.tmp / "index.json").write_text(initial, encoding="utf-8")
         files = self.files(self.manifest())
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
-            ui, "project_modules", return_value=[("", files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("", files)])
         ):
             code, output = self.run_main()
         self.assertEqual(code, 1)
@@ -618,7 +618,7 @@ class MainTests(unittest.TestCase):
         (self.tmp / "index.json").write_text(initial, encoding="utf-8")
         files = self.files(self.manifest(category="drama"))
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
-            ui, "project_modules", return_value=[("", files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("", files)])
         ):
             code, output = self.run_main()
         self.assertEqual(code, 1)
@@ -635,7 +635,7 @@ class MainTests(unittest.TestCase):
         initial = (self.tmp / "index.json").read_text(encoding="utf-8")
         files = self.files(self.manifest(id="new", name="New", category="video"))
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.11"), mock.patch.object(
-            ui, "project_modules", return_value=[("new", files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("new", files)])
         ):
             code, output = self.run_main()
         self.assertEqual(code, 1)
@@ -649,7 +649,7 @@ class MainTests(unittest.TestCase):
         self.write_index([valid_entry()])
         files = self.files(self.manifest(id="other", category="video"))
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
-            ui, "project_modules", return_value=[("", files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("", files)])
         ):
             code, output = self.run_main()
         self.assertEqual(code, 0)
@@ -668,12 +668,91 @@ class MainTests(unittest.TestCase):
         )
         self.addCleanup(sys.modules.pop, "check_module", None)
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
-            ui, "project_modules", return_value=[("", files)]
+            ui, "project_modules", return_value=ui.ProjectScan([("", files)])
         ):
             code, output = self.run_main()
         self.assertEqual(code, 0)
         self.assertEqual(self.read_index()["modules"], [])
         self.assertIn("坏模块", output)
+
+    def test_release_removes_only_absent_paths_and_keeps_compatibility_and_failures(self):
+        repo, other = "zhao-zg/pack", "other/pack"
+        keep = valid_entry(id="keep", repo=repo, path="keep")
+        stalled = valid_entry(id="stalled", repo=repo, path="stalled")
+        incomplete = valid_entry(id="incomplete", repo=repo, path="incomplete")
+        retired = valid_entry(id="retired", repo=repo, path="retired")
+        outside = valid_entry(id="outside", repo=other, path="retired")
+        self.write_registry(repos=[repo, other])
+        self.write_index([keep, stalled, incomplete, retired, dict(retired, api=2), outside])
+        files = self.files(self.manifest(id="keep", name="Keep", version="1.1.0", api=2, category="video"))
+
+        def listing(repo, tag, path, token):
+            if not path:
+                return [{"name": name, "type": "dir"} for name in ("keep", "stalled", "incomplete")]
+            if path == "stalled":
+                raise ui.DownloadError("temporary timeout")
+            if path == "incomplete":
+                return None
+            return [{"name": name, "type": "file"} for name in ui.FILES]
+
+        with mock.patch.object(ui, "latest_tag", return_value="v1.1.0"), mock.patch.object(
+            ui, "listing", side_effect=listing
+        ), mock.patch.object(ui, "module_files", return_value=files):
+            code, output = self.run_main()
+            first = self.read_index()
+            again_code, again_output = self.run_main()
+        self.assertEqual((code, again_code), (0, 0))
+        self.assertEqual(self.read_index(), first)
+        rows = {(row["id"], row["api"]): row for row in first["modules"]}
+        self.assertEqual(set(rows), {("keep", 1), ("keep", 2), ("stalled", 1), ("incomplete", 1), ("outside", 1)})
+        self.assertEqual(rows[("keep", 1)], keep)
+        self.assertEqual(rows[("keep", 2)]["tag"], "v1.1.0")
+        self.assertEqual(rows[("stalled", 1)], stalled)
+        self.assertEqual(rows[("incomplete", 1)], incomplete)
+        self.assertEqual(rows[("outside", 1)], outside)
+        self.assertEqual(output.count("不再包含该目录"), 1)
+        self.assertNotIn("不再包含该目录", again_output)
+
+    def test_unavailable_or_truncated_listing_cannot_withdraw_paths(self):
+        repo = "zhao-zg/pack"
+        files = self.files(self.manifest(id="good", name="Good", category="video"))
+        missing = valid_entry(id="old", repo=repo, path="old")
+        self.write_registry(repos=[repo])
+        good = {"name": "good", "type": "dir"}
+        all_files = [{"name": name, "type": "file"} for name in ui.FILES]
+        capped = [good] + [{"name": f"file-{i}", "type": "file"} for i in range(999)]
+        for root in (None, [], {"message": "malformed"}, [good, {}], [good, good], capped, all_files):
+            with self.subTest(size=len(root) if root is not None else None):
+                self.write_index([missing])
+                with mock.patch.object(ui, "latest_tag", return_value="v1.1.0"), mock.patch.object(
+                    ui, "listing", side_effect=lambda _repo, _tag, path, _token: all_files if path else root
+                ), mock.patch.object(ui, "module_files", return_value=files):
+                    code, output = self.run_main()
+                self.assertEqual(code, 0)
+                self.assertIn(missing, self.read_index()["modules"])
+                self.assertNotIn("不再包含该目录", output)
+
+    def test_invalid_manifest_does_not_abort_other_modules(self):
+        repo = "zhao-zg/pack"
+        old = valid_entry(id="bad", repo=repo, path="bad")
+        self.write_registry(repos=[repo])
+        self.write_index([old])
+        (self.checker / "check_module.py").write_text(
+            "API_VERSIONS = (1, 2)\n"
+            "def problems(manifest, main_js, **kwargs):\n"
+            "    return ['manifest.json 非法'] if manifest == b'{' else []\n",
+            encoding="utf-8",
+        )
+        good = self.files(self.manifest(id="good", name="Good", category="video"))
+        scan = ui.ProjectScan([("bad", {"manifest.json": b"{", "main.js": b""}), ("good", good)], {"bad", "good"})
+        with mock.patch.object(ui, "latest_tag", return_value="v1.1.0"), mock.patch.object(
+            ui, "project_modules", return_value=scan
+        ):
+            code, output = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertIn(old, self.read_index()["modules"])
+        self.assertEqual([row["id"] for row in self.read_index()["modules"]], ["bad", "good"])
+        self.assertIn("manifest.json 非法", output)
 
     def test_repo_download_failure_skips_repo_without_aborting(self):
         files = self.files(self.manifest(id="good", name="Good", category="video"))
@@ -683,7 +762,7 @@ class MainTests(unittest.TestCase):
         def fake_modules(repo, tag, token):
             if repo == "zhao-zg/bad":
                 raise ui.DownloadError("Remote end closed connection without response")
-            return [("", files)]
+            return ui.ProjectScan([("", files)])
 
         with mock.patch.object(ui, "latest_tag", return_value="v1.0.0"), mock.patch.object(
             ui, "project_modules", side_effect=fake_modules

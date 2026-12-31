@@ -938,23 +938,6 @@
       "path": "duanju51"
     },
     {
-      "id": "duanju57",
-      "name": "57短劇",
-      "version": "1.0.328",
-      "description": "57短劇：成人AI短劇、連載、熱播、人氣、高分，含搜尋與 HLS/MP4 播放（轉自上游 i短剧插件）",
-      "api": 1,
-      "adult": true,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.7",
-      "sha256": {
-        "manifest.json": "21a68014d4b709d8b8c9c0c62b759c42a08b7bf78ec4049d2278550e4a63c5a0",
-        "main.js": "df5e1993fe4ef250a86ae78d68a756aaa16165611cf017631eb3cbbd0b58cf53"
-      },
-      "path": "duanju57",
-      "category": "drama",
-      "kind": "video"
-    },
-    {
       "id": "duanjuhe",
       "name": "短劇合集",
       "version": "1.0.333",
@@ -970,23 +953,6 @@
       "category": "drama",
       "kind": "video",
       "path": "duanjuhe"
-    },
-    {
-      "id": "duanjujui",
-      "name": "短剧剧",
-      "version": "1.0.0",
-      "description": "短剧剧（duanjujui.com）短剧站适配，含分类、搜索与播放解析",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.7",
-      "sha256": {
-        "manifest.json": "fe8835cf2d51ed9b748f937c9fa56ce7d57eb45173fcf253f3f34f631bcf03ac",
-        "main.js": "426f74211d82e14a4520b902ea73c8e825045858f2052fb1c85aed1c3b250a49"
-      },
-      "path": "duanjujui",
-      "category": "drama",
-      "kind": "video"
     },
     {
       "id": "duodu",
@@ -2628,23 +2594,6 @@
       "path": "nudecosplay"
     },
     {
-      "id": "nunuyy",
-      "name": "努努影院",
-      "version": "1.0.425",
-      "description": "努努影院（nnyy.in）：電影／電視劇／綜藝／動漫分類、類型／地區／年代／排序篩選、導演／主演、關鍵字搜尋、多線路 HLS 高清直連播放",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.7",
-      "sha256": {
-        "manifest.json": "28d550404331b9fd6213315c667384a18f54e5eb3bb87f714ce8096c516063e0",
-        "main.js": "6eace04e55d437980698b5c4ce7ff6641485bf70d8c371bcd12ab46f2ab45a34"
-      },
-      "path": "nunuyy",
-      "category": "video",
-      "kind": "video"
-    },
-    {
       "id": "nuomi",
       "name": "糯米短剧",
       "version": "1.0.321",
@@ -3375,23 +3324,6 @@
         "settings"
       ],
       "path": "webdav"
-    },
-    {
-      "id": "wenku8",
-      "name": "輕小說文庫",
-      "version": "1.0.423",
-      "description": "輕小說文庫（wenku8.net）小說模組：全站文庫分類、完結篩選、十大排行榜、書名/作者搜尋與聯想、推薦書流、分卷目錄、作者跳轉、書架同步與全文閱讀（站點啟用 Cloudflare，可在模組卡用瀏覽器驗證／登入）",
-      "api": 1,
-      "adult": false,
-      "repo": "zhao-zg/guoapp-modules",
-      "tag": "v1.0.7",
-      "sha256": {
-        "manifest.json": "b2904227d3905266e19abcc886585c47186b8987ce7dd798770dfd8bd0ce89e6",
-        "main.js": "04fb40c4f63ac087de0cd3225446af700fdbde673e8da9a8381260aeddcdee77"
-      },
-      "path": "wenku8",
-      "category": "novel",
-      "kind": "novel"
     },
     {
       "id": "wnacg",
