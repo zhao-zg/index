@@ -9,6 +9,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
+from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -251,22 +252,54 @@ def manifest_url(repo: str, tag: str, path: str) -> str:
     return RAW.format(repo=repo, tag=tag, file=prefix + "manifest.json")
 
 
-def project_modules(repo: str, tag: str, token: str | None) -> list[tuple[str, dict[str, bytes]]]:
+@dataclass
+class ProjectScan:
+    modules: list[tuple[str, dict[str, bytes]]]
+    # 只有拿到完整的多模块根目录时，才能断言某个旧目录已被撤下。
+    root_names: set[str] | None = None
+    warnings: list[str] = field(default_factory=list)
+
+
+def project_modules(repo: str, tag: str, token: str | None) -> ProjectScan:
     root = listing(repo, tag, "", token)
-    if root is None:
-        return []
-    names = {item["name"] for item in root if isinstance(item, dict)}
+    if not isinstance(root, list) or not root:
+        return ProjectScan([])
+    if not all(isinstance(item, dict) and isinstance(item.get("name"), str) and item["name"]
+               and item.get("type") in ("dir", "file", "symlink", "submodule") for item in root):
+        return ProjectScan([], warnings=[f"{repo} {tag}：根目录清单无效，保留原索引"])
+    names = {item["name"] for item in root}
     if set(FILES) <= names:
-        return [("", module_files(repo, tag, "", token))]
-    modules = []
+        return ProjectScan([("", module_files(repo, tag, "", token))])
+    # Contents API 最多返回 1000 项；不能把被截断的列表当作完整发布清单。
+    complete = len(names) == len(root) and len(root) < 1000
+    scan = ProjectScan([], root_names=names if complete else None)
     for item in root:
-        if not isinstance(item, dict) or item.get("type") != "dir":
+        if item["type"] != "dir":
             continue
         folder = item["name"]
-        children = listing(repo, tag, folder, token) or []
-        if set(FILES) <= {child["name"] for child in children if isinstance(child, dict)}:
-            modules.append((folder, module_files(repo, tag, folder, token)))
-    return modules
+        try:
+            children = listing(repo, tag, folder, token)
+            if not isinstance(children, list):
+                continue
+            if set(FILES) <= {child.get("name") for child in children if isinstance(child, dict)}:
+                scan.modules.append((folder, module_files(repo, tag, folder, token)))
+        except (DownloadError, json.JSONDecodeError, UnicodeDecodeError) as error:
+            scan.warnings.append(f"{repo} {tag}：{folder} 拉取失败，保留该目录原索引（{error}）")
+    return scan
+
+
+def withdraw_missing_paths(repo: str, tag: str, root_names: set[str] | None,
+                           entries: dict, changes: list[str]) -> None:
+    if root_names is None:
+        return
+    removed = {}
+    for key, entry in list(entries.items()):
+        path = entry.get("path")
+        if entry["repo"] == repo and path and path not in root_names:
+            del entries[key]
+            removed[path] = entry["name"]
+    for path, name in sorted(removed.items()):
+        changes.append(f"- 撤下 {name}（{repo}，{path}）：{tag} 不再包含该目录")
 
 
 def _field_text(value) -> str:
@@ -401,14 +434,15 @@ def main(argv: list[str] | None = None) -> int:
                     warnings.append(f"{repo}：仓库不存在或还没有 Release")
                     continue
                 try:
-                    modules = project_modules(repo, tag, token)
-                except DownloadError as error:
+                    scan = project_modules(repo, tag, token)
+                except (DownloadError, urllib.error.HTTPError, json.JSONDecodeError, UnicodeDecodeError) as error:
                     warnings.append(f"{repo} {tag}：拉取模块文件失败，本次跳过（{error}）")
                     continue
-                if not modules:
-                    warnings.append(f"{repo} {tag}：根目录和第一层子目录里都没有 manifest.json 和 main.js")
+                warnings.extend(scan.warnings)
+                if not scan.modules:
+                    warnings.append(f"{repo} {tag}：未发现可读取的模块文件，保留原索引")
                     continue
-                for path, files in modules:
+                for path, files in scan.modules:
                     if any(data is None for data in files.values()):
                         warnings.append(f"{repo} {tag}：{path or '根目录'} 缺少文件")
                         continue
@@ -416,8 +450,7 @@ def main(argv: list[str] | None = None) -> int:
                         continue
                     if path:
                         errors = problems(files["manifest.json"], files["main.js"], tag=tag, tag_must_match=False)
-                        manifest = json.loads(files["manifest.json"])
-                        if manifest.get("id") != path:
+                        if not errors and json.loads(files["manifest.json"]).get("id") != path:
                             errors.append(f"目录名 {path} 须与模块标识相同")
                     else:
                         errors = problems(files["manifest.json"], files["main.js"], repo=repo.split("/")[1], tag=tag)
@@ -448,6 +481,7 @@ def main(argv: list[str] | None = None) -> int:
                     else:
                         changes.append(f"- 上架 {entry['name']}{where}{entry['version']}，"
                                        f"[代码](https://github.com/{repo}/tree/{tag})")
+                withdraw_missing_paths(repo, tag, scan.root_names, entries, changes)
         index = {"format": FORMAT, "modules": sorted(entries.values(), key=lambda entry: (entry["id"], entry["api"]))}
         validate_index(index)
     except RegistryError as error:
